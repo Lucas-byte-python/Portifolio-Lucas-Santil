@@ -47,15 +47,19 @@
     .intro-name{font-size:clamp(2rem,7vw,3.15rem);font-weight:800;letter-spacing:-.075em;line-height:1.05;margin:0;color:#f2f6ff}
     .intro-name span{color:var(--blue)}
     .intro-description{font-size:.88rem;color:#91a0b8;margin:15px 0 34px}
-    .intro-loading{width:min(260px,80%);margin:auto;text-align:left}
-    .intro-loading-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font: .65rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#91a0b8}
-    .intro-loading-top span:last-child{color:var(--cyan)}
-    .intro-track{height:3px;border-radius:9px;background:rgba(160,190,230,.15);overflow:hidden}
-    .intro-fill{height:100%;width:0;background:linear-gradient(90deg,#168cf4,#67e8d2);box-shadow:0 0 16px rgba(22,140,244,.7);animation:intro-progress 4.6s cubic-bezier(.45,0,.2,1) forwards}
-    .intro-foot{margin-top:22px;font: .62rem var(--mono);letter-spacing:.16em;color:rgba(145,160,184,.65);text-transform:uppercase}
+    .intro-loading{width:min(340px,86%);margin:0 auto;text-align:left;padding:17px 18px 15px;border:1px solid rgba(125,169,220,.17);border-radius:11px;background:linear-gradient(145deg,rgba(15,29,49,.82),rgba(8,17,31,.72));box-shadow:0 14px 50px rgba(0,0,0,.2)}
+    .intro-loading-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px;font: .65rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a6b6cc}
+    .intro-loading-top .intro-percent{font-size:.82rem;font-weight:500;letter-spacing:.04em;color:#eaf4ff;font-variant-numeric:tabular-nums}
+    .intro-track{height:5px;border-radius:9px;background:rgba(160,190,230,.13);overflow:hidden;position:relative}
+    .intro-fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#168cf4 0%,#42b8ed 55%,#67e8d2 100%);box-shadow:0 0 18px rgba(22,140,244,.55);transition:width .09s linear;position:relative}
+    .intro-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:intro-shimmer 1.3s ease-in-out infinite}
+    .intro-loading-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;font: .58rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:rgba(145,160,184,.7)}
+    .intro-loading-state{display:flex;align-items:center;gap:7px}
+    .intro-loading-state::before{content:"";width:6px;height:6px;border-radius:50%;background:#67e8d2;box-shadow:0 0 10px #67e8d2;animation:intro-pulse 1.1s ease-in-out infinite}
+    .intro-foot{margin-top:24px;font: .62rem var(--mono);letter-spacing:.16em;color:rgba(145,160,184,.65);text-transform:uppercase}
     body.intro-active{overflow:hidden}
     @keyframes intro-rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-    @keyframes intro-progress{0%{width:0}18%{width:18%}48%{width:52%}78%{width:83%}100%{width:100%}}
+    @keyframes intro-shimmer{to{transform:translateX(100%)}}
     @keyframes intro-pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.07);opacity:1}}
     @keyframes intro-orbit{to{transform:rotate(360deg)}}
     @media(max-width:520px){.intro-mark{width:94px;height:94px;border-radius:25px;font-size:2.8rem}.intro-mark::before{border-radius:30px}.intro-description{font-size:.8rem}}
@@ -72,9 +76,10 @@
     <p class="intro-kicker">Portfólio pessoal</p>
     <h1 class="intro-name">Lucas <span>Santil.</span></h1>
     <p class="intro-description">Ciência de Dados · Desenvolvimento Web · Tecnologia</p>
-    <div class="intro-loading">
-      <div class="intro-loading-top"><span id="introStatus">Inicializando experiência</span><span>ONLINE</span></div>
-      <div class="intro-track"><div class="intro-fill"></div></div>
+    <div class="intro-loading" aria-label="Carregamento do portfólio">
+      <div class="intro-loading-top"><span id="introStatus">Inicializando experiência</span><span class="intro-percent" id="introPercent">0%</span></div>
+      <div class="intro-track" role="progressbar" aria-label="Carregamento do portfólio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="introProgress"><div class="intro-fill" id="introFill"></div></div>
+      <div class="intro-loading-bottom"><span class="intro-loading-state" id="introState">Carregando conteúdo</span><span>Lucas Santil / 2026</span></div>
     </div>
     <p class="intro-foot">Ideias em código. Dados em movimento.</p>
   </div>
@@ -143,18 +148,54 @@
   document.body.classList.add('intro-active');
   const introScreen = document.getElementById('introScreen');
   const introStatus = document.getElementById('introStatus');
-  const introMessages = ['Preparando portfólio', 'Carregando projetos', 'Organizando ideias', 'Quase tudo pronto'];
+  const introState = document.getElementById('introState');
+  const introPercent = document.getElementById('introPercent');
+  const introFill = document.getElementById('introFill');
+  const introProgress = document.getElementById('introProgress');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const introDuration = reducedMotion ? 900 : 7200;
+  const introMessages = [
+    { at: 0, title: 'Inicializando experiência', state: 'Preparando ambiente' },
+    { at: 18, title: 'Carregando identidade', state: 'Montando interface' },
+    { at: 42, title: 'Organizando projetos', state: 'Preparando conteúdo' },
+    { at: 68, title: 'Conectando ideias', state: 'Quase tudo pronto' },
+    { at: 90, title: 'Finalizando detalhes', state: 'Concluindo carregamento' }
+  ];
+  const introStart = performance.now();
   let introMessageIndex = 0;
-  const introMessageTimer = window.setInterval(() => {
-    introMessageIndex = Math.min(introMessageIndex + 1, introMessages.length - 1);
-    introStatus.textContent = introMessages[introMessageIndex];
-  }, 950);
-  window.setTimeout(() => {
-    window.clearInterval(introMessageTimer);
-    introScreen.classList.add('is-leaving');
-    document.body.classList.remove('intro-active');
-    window.setTimeout(() => introScreen.remove(), 800);
-  }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 5200);
+  const introLoader = window.setInterval(() => {
+    const elapsed = performance.now() - introStart;
+    const rawProgress = Math.min(elapsed / introDuration, 1);
+    // Segura levemente antes da conclusão para dar sensação de carregamento real.
+    const progress = rawProgress < .9 ? rawProgress * 100 : 90 + ((rawProgress - .9) / .1) * 10;
+    const roundedProgress = Math.min(100, Math.floor(progress));
+    introFill.style.width = roundedProgress + '%';
+    introPercent.textContent = roundedProgress + '%';
+    introProgress.setAttribute('aria-valuenow', String(roundedProgress));
+    for (let i = introMessages.length - 1; i >= 0; i--) {
+      if (roundedProgress >= introMessages[i].at) {
+        if (introMessageIndex !== i) {
+          introMessageIndex = i;
+          introStatus.textContent = introMessages[i].title;
+          introState.textContent = introMessages[i].state;
+        }
+        break;
+      }
+    }
+    if (rawProgress >= 1) {
+      window.clearInterval(introLoader);
+      introFill.style.width = '100%';
+      introPercent.textContent = '100%';
+      introProgress.setAttribute('aria-valuenow', '100');
+      introStatus.textContent = 'Tudo pronto';
+      introState.textContent = 'Abrindo portfólio';
+      window.setTimeout(() => {
+        introScreen.classList.add('is-leaving');
+        document.body.classList.remove('intro-active');
+        window.setTimeout(() => introScreen.remove(), 800);
+      }, 260);
+    }
+  }, 45);
 
 </script>
 </body>
