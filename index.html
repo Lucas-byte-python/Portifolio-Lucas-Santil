@@ -36,8 +36,10 @@
   </style>
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#inicio">LS<span>.</span></a><div class="navlinks"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#trajetoria">Trajetória</a></div><a class="nav-cta" href="#contato">Vamos conversar ↗</a></nav></header>
-<main>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+<header><nav class="wrap"><a class="brand" href="#inicio" aria-label="Lucas Santil, início">LS<span>.</span></a><div class="navlinks" id="navLinks"><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#habilidades">Habilidades</a><a href="#trajetoria">Trajetória</a></div><a class="nav-cta" href="#contato">Vamos conversar ↗</a><button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button></nav></header>
+<main id="conteudo">
   <section class="hero wrap" id="inicio" style="border:0">
     <div class="reveal"><div class="eyebrow"><span class="dot"></span><span class="mono">Portfólio • 2026</span></div>
       <h1>Lucas<br><span>Santil.</span></h1>
@@ -69,6 +71,25 @@
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil. Feito com intenção e código.</span><a href="#inicio">Voltar ao topo ↑</a></footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Abrir menu');
+    menuToggle.textContent = '☰';
+  }));
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollable > 0 ? window.scrollY / scrollable * 100 : 0) + '%';
+  }, { passive: true });
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
   }, { threshold: 0.12 });
