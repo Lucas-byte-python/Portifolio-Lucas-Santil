@@ -28,7 +28,7 @@
     updateIntroProgress(0, 'Iniciando portfólio...');
 
     const interval = window.setInterval(() => {
-      // Mesmo ritmo da ASTRO: pequenos avanços variáveis a cada 85ms.
+      // Mesmo ritmo da ASTRO: pequenos avanços variáveis a cada 130ms.
       currentProgress += Math.floor(Math.random() * 6) + 2;
 
       if (stageIndex < introStages.length && currentProgress >= introStages[stageIndex].pct) {
@@ -48,5 +48,5 @@
           window.setTimeout(() => introScreen.remove(), 500);
         }, 300);
       }
-    }, 85);
+    }, 130);
   });
