@@ -10,7 +10,7 @@
     .intro-orbit.secondary{width:142px;height:142px;border-width:2px;border-bottom-color:#9299a3;border-left-color:rgba(174,180,189,.25);box-shadow:0 0 24px rgba(190,196,204,.14);animation:intro-spin-reverse 2.4s linear infinite}
     @keyframes intro-spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.03)}100%{transform:rotate(360deg) scale(1)}}
     @keyframes intro-spin-reverse{from{transform:rotate(360deg)}to{transform:rotate(0)}}
-    .intro-core{position:relative;width:94px;height:94px;border-radius:26px;background:linear-gradient(145deg,#555b64,#17191d 72%);border:1px solid rgba(225,229,235,.48);box-shadow:0 16px 48px rgba(0,0,0,.62),0 0 45px rgba(205,211,220,.12),inset 0 1px 1px rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;animation:intro-float 2.5s ease-in-out infinite}
+    .intro-core{position:relative;width:112px;height:112px;border-radius:50%;overflow:hidden;background:#050608;border:1px solid rgba(225,229,235,.62);box-shadow:0 16px 48px rgba(0,0,0,.68),0 0 45px rgba(205,211,220,.18),inset 0 1px 1px rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;animation:intro-float 2.5s ease-in-out infinite}
     .intro-core span{font-size:2rem;font-weight:800;letter-spacing:-.12em;color:#f4f5f6;text-shadow:0 0 15px rgba(225,229,235,.24)}
     .intro-core span b{color:var(--intro-blue-light)}
     @keyframes intro-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -28,4 +28,4 @@
     @media(max-width:520px){.intro-emblem{transform:scale(.9);margin-bottom:17px}.intro-heading{font-size:1.45rem}.intro-subtitle{font-size:.82rem;margin-bottom:28px}.intro-footer{font-size:.58rem;letter-spacing:.15em}}
     @media(prefers-reduced-motion:reduce){.intro-particles,.intro-orbit,.intro-core{animation:none!important}.intro-screen{transition:none!important}.intro-progress-fill{transition:none!important}}
 
-.intro-core img{width:100%;height:100%;object-fit:contain;display:block;border-radius:50%;filter:drop-shadow(0 4px 18px rgba(220,224,230,.2))}
+.intro-core img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%;filter:drop-shadow(0 4px 18px rgba(220,224,230,.2))}
