@@ -22,3 +22,31 @@ document.getElementById('year').textContent = new Date().getFullYear();
     entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+
+// Contact form: prepares an email in the visitor's configured mail application.
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!contactForm.reportValidity()) return;
+
+    // Add Lucas's destination email here to activate direct email composition.
+    const recipient = 'SEU_EMAIL_AQUI';
+    const feedback = document.getElementById('contactFeedback');
+    if (recipient === 'SEU_EMAIL_AQUI') {
+      feedback.textContent = 'O formulário está pronto. Para ativar o envio, falta configurar o endereço de e-mail que receberá as mensagens.';
+      return;
+    }
+
+    const data = new FormData(contactForm);
+    const subject = encodeURIComponent(data.get('subject'));
+    const body = encodeURIComponent(
+      'Nome: ' + data.get('name') + '\\n' +
+      'E-mail para resposta: ' + data.get('email') + '\\n\\n' +
+      data.get('message')
+    );
+    window.location.href = 'mailto:' + recipient + '?subject=' + subject + '&body=' + body;
+    feedback.textContent = 'Seu aplicativo de e-mail foi aberto com a mensagem preenchida. Revise e envie.';
+  });
+}
