@@ -105,10 +105,20 @@
     <div class="timeline reveal"><time>Certificação</time><div><h3>AWS Academy Graduate — Cloud Foundations</h3><div class="place">AWS Academy</div><p>Fundamentos de computação em nuvem, serviços e conceitos essenciais da plataforma AWS.</p></div></div>
   </div></section>
 
-  <section id="contato"><div class="wrap"><div class="contact reveal">
-    <div><div class="mono">06 / Contato</div><h2>Vamos construir<br>boas conexões?</h2><p>Estou aberto a oportunidades, projetos e conexões nas áreas de tecnologia, dados, desenvolvimento, logística e processos administrativos.</p></div>
-    <div class="contact-actions"><a class="btn primary" href="https://www.linkedin.com/in/lucas-de-sousa-santil-1ab7ab2b3" target="_blank" rel="noopener noreferrer">Conectar no LinkedIn ↗</a><a class="btn" href="https://github.com/Lucas-byte-python" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
-  </div></div></section>
+  <section id="contato"><div class="wrap">
+    <div class="section-head reveal"><div><div class="mono">06 / Contato</div><h2>Vamos construir<br>boas conexões?</h2></div><p>Tem uma oportunidade, uma ideia ou um projeto? Envie uma mensagem. Será um prazer conversar.</p></div>
+    <div class="contact-layout">
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-row"><label for="contactName">Nome</label><input id="contactName" name="name" type="text" placeholder="Seu nome completo" autocomplete="name" required maxlength="100"></div>
+        <div class="form-row"><label for="contactEmail">E-mail</label><input id="contactEmail" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required maxlength="150"></div>
+        <div class="form-row"><label for="contactSubject">Assunto</label><input id="contactSubject" name="subject" type="text" placeholder="Sobre o que deseja conversar?" required maxlength="140"></div>
+        <div class="form-row"><label for="contactMessage">Mensagem</label><textarea id="contactMessage" name="message" rows="5" placeholder="Escreva sua mensagem..." required maxlength="3000"></textarea></div>
+        <button class="btn primary form-submit" type="submit">Preparar e-mail <span aria-hidden="true">↗</span></button>
+        <p class="form-note" id="contactFeedback" role="status">O formulário abrirá seu aplicativo de e-mail com a mensagem pronta para envio.</p>
+      </form>
+      <aside class="contact-aside reveal"><span class="mono">CANAIS PROFISSIONAIS</span><h3>Conecte-se comigo.</h3><p>Também estou disponível pelo LinkedIn e GitHub para conversas profissionais e colaboração em projetos.</p><a class="social-link" href="https://www.linkedin.com/in/lucas-de-sousa-santil-1ab7ab2b3" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a><a class="social-link" href="https://github.com/Lucas-byte-python" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a class="social-link" href="https://www.instagram.com/lucas.s_tec.info/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a></aside>
+    </div>
+  </div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil. Desenvolvido com propósito e código.</span><a href="#inicio">Voltar ao topo ↑</a></footer>
 <script src="assets/js/main.js" defer></script>
