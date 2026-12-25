@@ -90,3 +90,21 @@ footer{padding:28px 0;color:var(--muted);font:.72rem var(--mono);display:flex;ju
  footer{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+
+/* Contact form */
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr);gap:22px;align-items:start}
+.contact-form,.contact-aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,34px)}
+.contact-form{display:grid;gap:19px}
+.form-row{display:grid;gap:8px}
+.form-row label{font-size:.78rem;font-weight:700;color:var(--text)}
+.form-row input,.form-row textarea{width:100%;background:#111317;border:1px solid rgba(210,215,222,.18);border-radius:8px;padding:13px 14px;color:var(--text);font:inherit;font-size:.88rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.form-row input:focus,.form-row textarea:focus{border-color:#c2c6ce;box-shadow:0 0 0 3px rgba(194,198,206,.1)}
+.form-row textarea{resize:vertical;min-height:130px}
+.form-row input::placeholder,.form-row textarea::placeholder{color:#737983}
+.form-submit{justify-self:start;cursor:pointer;font:700 .86rem var(--sans)}
+.form-note{margin:0;color:var(--muted);font-size:.75rem}
+.contact-aside h3{font-size:1.45rem;letter-spacing:-.05em;margin:20px 0 8px}
+.contact-aside p{color:var(--muted);font-size:.88rem;margin-bottom:25px}
+.social-link{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);font-size:.86rem}
+.social-link span{color:var(--cyan)}
+@media(max-width:760px){.contact-layout{grid-template-columns:1fr}.form-submit{width:100%}}
