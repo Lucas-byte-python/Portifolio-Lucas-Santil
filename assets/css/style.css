@@ -108,3 +108,5 @@ footer{padding:28px 0;color:var(--muted);font:.72rem var(--mono);display:flex;ju
 .social-link{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line);font-size:.86rem}
 .social-link span{color:var(--cyan)}
 @media(max-width:760px){.contact-layout{grid-template-columns:1fr}.form-submit{width:100%}}
+
+.archive-cta{margin-top:22px;padding-top:8px}.archive-cta .card-link{margin-right:10px}.muted-dot{color:var(--muted)}
