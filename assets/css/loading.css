@@ -27,3 +27,5 @@
     body.intro-active{overflow:hidden}
     @media(max-width:520px){.intro-emblem{transform:scale(.9);margin-bottom:17px}.intro-heading{font-size:1.45rem}.intro-subtitle{font-size:.82rem;margin-bottom:28px}.intro-footer{font-size:.58rem;letter-spacing:.15em}}
     @media(prefers-reduced-motion:reduce){.intro-particles,.intro-orbit,.intro-core{animation:none!important}.intro-screen{transition:none!important}.intro-progress-fill{transition:none!important}}
+
+.intro-core img{width:72%;height:72%;object-fit:contain;display:block;filter:drop-shadow(0 2px 8px rgba(255,255,255,.12))}
