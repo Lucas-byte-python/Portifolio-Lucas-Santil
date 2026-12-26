@@ -73,3 +73,33 @@
   box-shadow:none!important;
 }
 @media(prefers-reduced-motion:reduce){.intro-core img{clip-path:none!important}}
+
+/* Correção definitiva: moldura e imagem circulares */
+.intro-emblem .intro-core{
+  width:124px!important;
+  height:124px!important;
+  min-width:124px!important;
+  min-height:124px!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#050608!important;
+}
+.intro-emblem .intro-core img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+@media(max-width:520px){
+ .intro-emblem .intro-core{width:108px!important;height:108px!important;min-width:108px!important;min-height:108px!important}
+}
