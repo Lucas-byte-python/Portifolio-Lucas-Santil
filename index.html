@@ -16,24 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/loading.css?v=atomico-linhas-suaves-20261227">
+  <link rel="stylesheet" href="load/loading.css?v=separado-20261228">
 </head>
-<body>
-<div class="intro-screen" id="introScreen" role="status" aria-label="Carregando portfólio de Lucas Santil">
-  <div class="intro-particles" aria-hidden="true"></div>
-  <div class="intro-emblem" aria-hidden="true">
-    <div class="intro-orbit primary"></div><div class="intro-orbit secondary"></div><div class="intro-orbit third"></div><div class="intro-orbit-front primary" aria-hidden="true"></div><div class="intro-orbit-front secondary" aria-hidden="true"></div><div class="intro-orbit-front third" aria-hidden="true"></div>
-    <div class="intro-core"><img src="assets/img/logo-ls.svg?v=ls-verde" alt=""><span class="logo-shard shard-one"></span><span class="logo-shard shard-two"></span><span class="logo-shard shard-three"></span><span class="logo-shard shard-four"></span></div>
-  </div>
-  <div class="intro-content">
-    <div class="intro-kicker">LUCAS SANTIL</div>
-    <h2 class="intro-heading">Portfólio <span>&amp;</span> Projetos</h2>
-    <p class="intro-subtitle">Tecnologia, dados e soluções para o dia a dia</p>
-    <div class="intro-status-row"><span id="introStatus">Preparando portfólio...</span><span class="intro-percent" id="introPercent">0%</span></div>
-    <div class="intro-progress-track" role="progressbar" aria-label="Carregamento do portfólio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="introProgress"><div class="intro-progress-fill" id="introFill"></div></div>
-    <div class="intro-footer">Tecnologia • Dados • Desenvolvimento</div>
-  </div>
-</div>
+<body class="intro-active">
+<div id="loadingMount" aria-live="polite"></div>
+
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 <header><nav class="wrap">
@@ -124,7 +111,7 @@
   </div></section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil. Desenvolvido com propósito e código.</span><a href="#inicio">Voltar ao topo ↑</a></footer>
+<script src="load/loading.js" defer></script>
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/loading.js" defer></script>
 </body>
 </html>
