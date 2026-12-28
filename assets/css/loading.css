@@ -441,3 +441,36 @@
   animation:none!important;
   box-shadow:none!important;
 }
+
+
+/* Remoção visual definitiva dos rastros tipo LED nas órbitas frontais */
+.intro-emblem .intro-orbit-front{
+  background:transparent!important;
+  border:1px solid rgba(117,216,255,.42)!important;
+  box-shadow:none!important;
+  filter:none!important;
+  opacity:.72!important;
+}
+.intro-emblem .intro-orbit-front.primary,
+.intro-emblem .intro-orbit-front.secondary,
+.intro-emblem .intro-orbit-front.third{
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.intro-emblem .intro-orbit-front:before,
+.intro-emblem .intro-orbit-front:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.intro-emblem .intro-orbit{
+  box-shadow:0 0 5px rgba(65,125,220,.08)!important;
+}
+.intro-emblem .intro-orbit.primary,
+.intro-emblem .intro-orbit.secondary,
+.intro-emblem .intro-orbit.third{
+  box-shadow:0 0 5px rgba(65,125,220,.08)!important;
+}
