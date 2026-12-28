@@ -428,3 +428,16 @@
 @media(prefers-reduced-motion:reduce){
  .intro-emblem .intro-orbit-front:after{animation:none!important}
 }
+
+
+/* Remover somente os LEDs móveis; manter as elipses e seus movimentos */
+.intro-emblem .intro-orbit.primary:after,
+.intro-emblem .intro-orbit.secondary:after,
+.intro-emblem .intro-orbit-front.primary:after,
+.intro-emblem .intro-orbit-front.secondary:after,
+.intro-emblem .intro-orbit-front.third:after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
