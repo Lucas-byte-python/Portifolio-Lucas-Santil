@@ -283,3 +283,67 @@
 @media(prefers-reduced-motion:reduce){
  .intro-emblem .intro-orbit-front{animation:none!important}
 }
+
+
+/* Acabamento inspirado na referência: núcleo preservado e trilhas de energia luminosas */
+.intro-emblem{width:260px!important;height:260px!important}
+.intro-emblem .intro-orbit,
+.intro-emblem .intro-orbit-front{
+  width:244px!important;
+  height:112px!important;
+}
+.intro-emblem .intro-orbit{
+  border:1px solid rgba(178,205,235,.18)!important;
+  box-shadow:0 0 10px rgba(40,112,255,.08)!important;
+}
+.intro-emblem .intro-orbit.primary{
+  animation:atom-orbit-one 8.5s linear infinite!important;
+}
+.intro-emblem .intro-orbit.secondary{
+  animation:atom-orbit-two 10s linear infinite!important;
+}
+.intro-emblem .intro-orbit.third{
+  border-color:rgba(165,190,225,.16)!important;
+  transform:translate(-50%,-50%) rotate(90deg) rotateX(58deg)!important;
+  animation:atom-orbit-three 9.2s linear infinite!important;
+}
+.intro-emblem .intro-orbit-front{
+  border:0!important;
+  clip-path:inset(50% -3px -3px -3px)!important;
+  filter:drop-shadow(0 0 5px rgba(39,104,255,.9));
+}
+.intro-emblem .intro-orbit-front.primary{
+  background:linear-gradient(90deg,transparent 0%,rgba(32,92,255,.1) 8%,rgba(93,153,255,.85) 22%,#fff 48%,#b8d9ff 66%,rgba(29,91,255,.12) 88%,transparent 100%) top/100% 2.5px no-repeat!important;
+  box-shadow:0 0 12px rgba(58,123,255,.8),0 0 26px rgba(30,80,255,.48)!important;
+  animation:atom-orbit-one 8.5s linear infinite!important;
+}
+.intro-emblem .intro-orbit-front.secondary{
+  background:linear-gradient(90deg,transparent 0%,rgba(34,86,255,.12) 12%,#b8d7ff 34%,#fff 54%,rgba(77,143,255,.9) 76%,transparent 100%) bottom/100% 2.5px no-repeat!important;
+  box-shadow:0 0 13px rgba(54,120,255,.85),0 0 30px rgba(25,73,255,.5)!important;
+  animation:atom-orbit-two 10s linear infinite!important;
+}
+.intro-emblem .intro-orbit-front.third{
+  background:linear-gradient(90deg,transparent 0%,rgba(31,84,255,.08) 14%,#a9d2ff 38%,#fff 52%,rgba(78,139,255,.85) 78%,transparent 100%) bottom/100% 2px no-repeat!important;
+  box-shadow:0 0 12px rgba(56,119,255,.8),0 0 28px rgba(20,68,255,.45)!important;
+  animation:atom-orbit-three 9.2s linear infinite!important;
+}
+.intro-emblem .intro-orbit-front:after{
+  width:7px!important;height:7px!important;
+  background:#fff!important;
+  box-shadow:0 0 7px 3px #8fc4ff,0 0 17px 7px #245dff,0 0 32px 10px rgba(21,62,255,.55)!important;
+}
+.intro-emblem .intro-orbit-front.secondary:after{background:#d9edff!important}
+.intro-emblem .intro-orbit-front.third:after{background:#fff!important}
+@keyframes atom-orbit-three{
+  from{transform:translate(-50%,-50%) rotate(90deg) rotateX(58deg)}
+  to{transform:translate(-50%,-50%) rotate(450deg) rotateX(58deg)}
+}
+.intro-emblem:before{
+  width:146px!important;height:146px!important;
+  background:radial-gradient(circle,rgba(22,140,244,.34) 0%,rgba(22,140,244,.12) 38%,transparent 72%)!important;
+  filter:blur(13px)!important;
+}
+@media(max-width:520px){
+ .intro-emblem{width:220px!important;height:220px!important}
+ .intro-emblem .intro-orbit,.intro-emblem .intro-orbit-front{width:208px!important;height:96px!important}
+}
