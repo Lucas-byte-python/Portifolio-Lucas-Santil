@@ -382,3 +382,49 @@
 @media(prefers-reduced-motion:reduce){
  .intro-emblem .intro-orbit-front:after{animation:none!important}
 }
+
+
+/* Correção definitiva do LED: movimento por transformação, sem depender de offset-path */
+.intro-emblem .intro-orbit-front:after{
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:32px!important;
+  height:5px!important;
+  border-radius:999px!important;
+  offset-path:none!important;
+  offset-distance:0!important;
+  offset-rotate:0deg!important;
+  transform-origin:center!important;
+  transform:translate(-50%,-50%) rotate(0deg) scaleY(.46) translateX(122px)!important;
+  animation:atom-led-spin 2.8s linear infinite!important;
+  background:linear-gradient(90deg,transparent,#9bcaff 20%,#fff 50%,#9bcaff 80%,transparent)!important;
+  box-shadow:0 0 7px 3px #8fc4ff,0 0 17px 7px #245dff,0 0 32px 10px rgba(21,62,255,.55)!important;
+}
+.intro-emblem .intro-orbit-front.secondary:after{
+  animation-duration:3.4s!important;
+  animation-delay:-1.1s!important;
+  transform:translate(-50%,-50%) rotate(0deg) scaleY(.46) translateX(122px)!important;
+}
+.intro-emblem .intro-orbit-front.third:after{
+  animation-duration:3.1s!important;
+  animation-delay:-2s!important;
+  transform:translate(-50%,-50%) rotate(0deg) scaleY(.46) translateX(122px)!important;
+}
+@keyframes atom-led-spin{
+  from{transform:translate(-50%,-50%) rotate(0deg) scaleY(.46) translateX(122px)}
+  to{transform:translate(-50%,-50%) rotate(360deg) scaleY(.46) translateX(122px)}
+}
+@media(max-width:520px){
+ .intro-emblem .intro-orbit-front:after{
+  transform:translate(-50%,-50%) rotate(0deg) scaleY(.46) translateX(104px)!important
+ }
+ @keyframes atom-led-spin{
+  from{transform:translate(-50%,-50%) rotate(0deg) scaleY(.46) translateX(104px)}
+  to{transform:translate(-50%,-50%) rotate(360deg) scaleY(.46) translateX(104px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-emblem .intro-orbit-front:after{animation:none!important}
+}
