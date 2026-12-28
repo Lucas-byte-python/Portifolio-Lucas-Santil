@@ -163,3 +163,70 @@
   from{transform:rotateX(62deg) rotate(-22deg)}
   to{transform:rotateX(62deg) rotate(-382deg)}
 }
+
+
+/* Órbitas atômicas: duas elipses cruzadas ao redor da marca central */
+.intro-emblem .intro-orbit{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  width:226px!important;
+  height:104px!important;
+  border-radius:50%!important;
+  border:1.5px solid rgba(117,216,255,.62)!important;
+  transform-origin:center!important;
+  will-change:transform;
+  background:transparent!important;
+}
+.intro-emblem .intro-orbit.primary{
+  border-top:2px solid rgba(231,249,255,.98)!important;
+  border-bottom:1px solid rgba(22,140,244,.22)!important;
+  border-left:1px solid rgba(117,216,255,.34)!important;
+  border-right:1px solid rgba(117,216,255,.34)!important;
+  box-shadow:0 0 15px rgba(117,216,255,.18),inset 0 0 12px rgba(22,140,244,.07)!important;
+  animation:atom-orbit-one 9s linear infinite!important;
+}
+.intro-emblem .intro-orbit.secondary{
+  width:226px!important;
+  height:104px!important;
+  border-top:1px solid rgba(22,140,244,.3)!important;
+  border-bottom:2px solid rgba(117,216,255,.9)!important;
+  border-left:1px solid rgba(117,216,255,.32)!important;
+  border-right:1px solid rgba(117,216,255,.32)!important;
+  box-shadow:0 0 16px rgba(22,140,244,.16)!important;
+  animation:atom-orbit-two 11s linear infinite!important;
+}
+.intro-emblem .intro-orbit.primary:after,
+.intro-emblem .intro-orbit.secondary:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-5px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:#eafaff;
+  box-shadow:0 0 9px 3px rgba(117,216,255,.9),0 0 22px 5px rgba(22,140,244,.65);
+}
+.intro-emblem .intro-orbit.secondary:after{
+  top:auto;
+  bottom:-5px;
+  background:#75d8ff;
+  box-shadow:0 0 9px 3px rgba(117,216,255,.85),0 0 22px 5px rgba(22,140,244,.55);
+}
+@keyframes atom-orbit-one{
+  from{transform:translate(-50%,-50%) rotate(-52deg) rotateX(8deg)}
+  to{transform:translate(-50%,-50%) rotate(308deg) rotateX(8deg)}
+}
+@keyframes atom-orbit-two{
+  from{transform:translate(-50%,-50%) rotate(52deg) rotateX(62deg)}
+  to{transform:translate(-50%,-50%) rotate(-308deg) rotateX(62deg)}
+}
+@media(max-width:520px){
+  .intro-emblem .intro-orbit.primary,
+  .intro-emblem .intro-orbit.secondary{width:194px!important;height:92px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro-emblem .intro-orbit{animation:none!important}
+}
