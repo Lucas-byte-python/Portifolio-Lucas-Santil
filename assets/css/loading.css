@@ -230,3 +230,56 @@
 @media(prefers-reduced-motion:reduce){
   .intro-emblem .intro-orbit{animation:none!important}
 }
+
+
+/* Camadas frontais das órbitas: dão a sensação de passar por trás e pela frente da logo */
+.intro-emblem .intro-orbit{z-index:1!important}
+.intro-emblem .intro-core{position:relative!important;z-index:2!important}
+.intro-emblem .intro-orbit-front{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  width:226px!important;
+  height:104px!important;
+  box-sizing:border-box!important;
+  border-radius:50%!important;
+  border:1.5px solid rgba(117,216,255,.78)!important;
+  background:transparent!important;
+  pointer-events:none!important;
+  z-index:3!important;
+  clip-path:inset(50% -2px -2px -2px)!important;
+  transform-origin:center!important;
+  will-change:transform;
+}
+.intro-emblem .intro-orbit-front.primary{
+  border-top:2px solid rgba(231,249,255,.98)!important;
+  border-bottom:1px solid rgba(22,140,244,.22)!important;
+  box-shadow:0 0 15px rgba(117,216,255,.22)!important;
+  animation:atom-orbit-one 9s linear infinite!important;
+}
+.intro-emblem .intro-orbit-front.secondary{
+  border-top:1px solid rgba(22,140,244,.3)!important;
+  border-bottom:2px solid rgba(117,216,255,.95)!important;
+  box-shadow:0 0 16px rgba(22,140,244,.2)!important;
+  animation:atom-orbit-two 11s linear infinite!important;
+}
+.intro-emblem .intro-orbit-front.primary:after,
+.intro-emblem .intro-orbit-front.secondary:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-5px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  transform:translateX(-50%);
+  background:#eafaff;
+  box-shadow:0 0 9px 3px rgba(117,216,255,.9),0 0 22px 5px rgba(22,140,244,.65);
+}
+.intro-emblem .intro-orbit-front.secondary:after{background:#75d8ff}
+@media(max-width:520px){
+ .intro-emblem .intro-orbit-front{width:194px!important;height:92px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-emblem .intro-orbit-front{animation:none!important}
+}
