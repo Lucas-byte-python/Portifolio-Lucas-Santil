@@ -347,3 +347,38 @@
  .intro-emblem{width:220px!important;height:220px!important}
  .intro-emblem .intro-orbit,.intro-emblem .intro-orbit-front{width:208px!important;height:96px!important}
 }
+
+
+/* LEDs móveis: percorrem a própria trajetória de cada elipse */
+.intro-emblem .intro-orbit-front:after{
+  left:auto!important;
+  top:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:34px!important;
+  height:4px!important;
+  border-radius:999px!important;
+  offset-path:ellipse(50% 50% at 50% 50%)!important;
+  offset-anchor:center!important;
+  offset-rotate:auto!important;
+  offset-distance:0%;
+  transform:translate(0,0)!important;
+  animation:atom-led-travel 3.2s linear infinite!important;
+  background:linear-gradient(90deg,transparent, #b9dcff 22%,#fff 50%,#b9dcff 78%,transparent)!important;
+  box-shadow:0 0 7px 3px #8fc4ff,0 0 17px 7px #245dff,0 0 32px 10px rgba(21,62,255,.55)!important;
+}
+.intro-emblem .intro-orbit-front.secondary:after{
+  animation-duration:4s!important;
+  animation-delay:-1.3s!important;
+}
+.intro-emblem .intro-orbit-front.third:after{
+  animation-duration:3.6s!important;
+  animation-delay:-2.1s!important;
+}
+@keyframes atom-led-travel{
+  from{offset-distance:0%}
+  to{offset-distance:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro-emblem .intro-orbit-front:after{animation:none!important}
+}
