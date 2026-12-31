@@ -50,3 +50,31 @@ if (contactForm) {
     feedback.textContent = 'Seu aplicativo de e-mail foi aberto com a mensagem preenchida. Revise e envie.';
   });
 }
+
+
+// Floating social menu: hover on desktop and tap/click on touch devices.
+const socialDock = document.getElementById('socialDock');
+const socialDockToggle = document.getElementById('socialDockToggle');
+if (socialDock && socialDockToggle) {
+  socialDockToggle.addEventListener('click', () => {
+    const isOpen = socialDock.classList.toggle('is-open');
+    socialDockToggle.setAttribute('aria-expanded', String(isOpen));
+    socialDockToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de redes sociais' : 'Abrir menu de redes sociais');
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!socialDock.contains(event.target)) {
+      socialDock.classList.remove('is-open');
+      socialDockToggle.setAttribute('aria-expanded', 'false');
+      socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
+    }
+  });
+
+  socialDock.querySelectorAll('.social-tile').forEach(link => {
+    link.addEventListener('click', () => {
+      socialDock.classList.remove('is-open');
+      socialDockToggle.setAttribute('aria-expanded', 'false');
+      socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
+    });
+  });
+}
