@@ -170,7 +170,7 @@
  const slides=[
   {title:"Home",file:"proj1-home.png",alt:"Página inicial do Projeto 01",description:"Página inicial com menu de navegação, destaque visual e acesso às demais áreas do site."},
   {title:"Cadastro",file:"proj1-pag1.png",alt:"Tela de cadastro do Projeto 01",description:"Formulário de criação de conta com campos de nome, e-mail e senha."},
-  {title:"Login",file:"proj1-login.jpg",alt:"Tela de login do Projeto 01",description:"Tela de acesso com e-mail, senha, opção para manter-se logado e link para cadastro."},
+  {title:"Login",file:"https://raw.githubusercontent.com/Lucas-byte-python/Portifolio-Lucas-Santil/main/img/proj1-login.jpg",alt:"Tela de login do Projeto 01",description:"Tela de acesso com e-mail, senha, opção para manter-se logado e link para cadastro."},
   {title:"Calendário",file:"proj1-pag2.png",alt:"Página de calendário do Projeto 01",description:"Página com calendário, elementos visuais e conteúdo organizado."},
   {title:"Planos",file:"proj1-pag3.png",alt:"Página de planos do Projeto 01",description:"Comparação de planos e apresentação de opções para o usuário."},
   {title:"Sobre nós",file:"proj1-pag4.png",alt:"Página Sobre nós do Projeto 01",description:"Página institucional para apresentar o projeto e suas informações."}
@@ -180,13 +180,13 @@
  const img=$("projectOneImage"),title=$("projectOneTitle"),desc=$("projectOneDescription"),count=$("projectOneCounter"),dots=$("projectOneDots"),zoom=$("projectOneZoom"),prev=$("projectOnePrev"),next=$("projectOneNext");
  if(!img||!title||!desc||!count||!dots||!zoom||!prev||!next)return;
  let current=0,timer=null;
- slides.forEach(s=>{const preload=new Image();preload.src=base+s.file});
+ slides.forEach(s=>{const preload=new Image();preload.src=s.file.startsWith("http")?s.file:base+s.file});
  const dialog=document.createElement("dialog");dialog.className="project-image-dialog";dialog.innerHTML='<div class="dialog-top"><strong id="projectOneDialogTitle"></strong><button type="button" id="projectOneDialogClose">Fechar ✕</button></div><img id="projectOneDialogImage" alt=""><p>Use as setas do teclado ← → para navegar pelas imagens. Pressione Esc ou clique em Fechar para sair.</p>';document.body.appendChild(dialog);
  function updateImage(element,s){
   element.style.opacity="0";
   element.onload=()=>{element.style.opacity="1"};
   element.onerror=()=>{element.style.opacity="1"};
-  element.src=base+s.file;element.alt=s.alt;
+  element.src=s.file.startsWith("http")?s.file:base+s.file;element.alt=s.alt;
   if(element.complete)requestAnimationFrame(()=>element.style.opacity="1");
  }
  function show(index){
