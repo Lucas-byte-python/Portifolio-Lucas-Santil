@@ -64,6 +64,12 @@
 .project-image-dialog button{border:1px solid #454b55;background:#242830;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
 .project-image-dialog p{margin:9px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
 @media(max-width:720px){.showcase-image-button img{height:190px}}
+
+.showcase-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.showcase-links a,.showcase-live-pending{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #414650;border-radius:7px;background:#20242a;color:#e8eaee;text-decoration:none;font-size:.68rem;transition:background .2s ease,border-color .2s ease}
+.showcase-links a:hover{background:#2b333b;border-color:var(--cyan)}
+.showcase-links a span{color:var(--cyan)}
+.showcase-live-pending{color:var(--muted);border-style:dashed;background:transparent}
 </style>
 </head>
 <body>
@@ -96,6 +102,10 @@
     <button type="button" id="projectOneNext" aria-label="Ver próxima página">→</button>
   </div>
   <p class="showcase-autoplay">Avanço automático a cada 3 segundos. Use as setas ou os indicadores para escolher uma página.</p>
+  <div class="showcase-links">
+    <a href="https://github.com/Lucas-byte-python/My-Portifolio-2024/tree/main/Projeto%2001" target="_blank" rel="noopener noreferrer">Ver código no GitHub <span>↗</span></a>
+    <span class="showcase-live-pending">Demonstração on-line</span>
+  </div>
 </div>
 </article>
 <article class="school-topic"><div class="school-subtitle">Desenvolvimento front-end</div><h3>HTML, CSS e Projeto 01</h3><p>Estudo da estrutura de páginas com HTML e da apresentação visual com CSS. No Projeto 01, desenvolvi um site composto por páginas com objetivos diferentes:</p>
