@@ -148,3 +148,9 @@ footer{padding:28px 0;color:var(--muted);font:.72rem var(--mono);display:flex;ju
   .timeline>div>p,
   .contact-aside>p{ text-align:left; }
 }
+
+
+/* Listas de atividades nas experiências profissionais */
+.timeline .experience-list{margin:12px 0 0;padding-left:21px;color:var(--muted);font-size:.86rem;max-width:760px}
+.timeline .experience-list li{padding-left:4px;margin:5px 0}
+.timeline .experience-list li::marker{color:var(--cyan)}
