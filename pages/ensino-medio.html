@@ -36,6 +36,34 @@
 .cjovem-photo figcaption{padding:10px 13px;font-size:.7rem;color:var(--muted)}
 .school-note{border-left:2px solid var(--cyan);padding:4px 0 4px 16px;color:var(--muted);font-size:.84rem;margin-top:18px}
 @media(max-width:720px){.school-hero{grid-template-columns:1fr}.school-grid{grid-template-columns:1fr}.school-wide{grid-column:auto}}
+
+.project-showcase{margin-top:22px;padding:13px;background:#111317;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.showcase-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.showcase-heading .school-subtitle{margin:0;font-size:.62rem}
+.showcase-counter{font:.65rem var(--mono);color:var(--muted);white-space:nowrap}
+.showcase-image-button{position:relative;display:block;width:100%;padding:0;border:1px solid #343840;border-radius:8px;overflow:hidden;background:#090a0c;cursor:zoom-in}
+.showcase-image-button img{display:block;width:100%;height:205px;object-fit:contain;transition:transform .35s ease,opacity .2s ease}
+.showcase-image-button:hover img{transform:scale(1.025)}
+.showcase-zoom-hint{position:absolute;right:9px;bottom:9px;padding:6px 9px;border-radius:6px;background:rgba(8,10,12,.86);border:1px solid #454a53;color:#e8eaee;font-size:.63rem}
+.showcase-zoom-hint span{margin-left:5px}
+.showcase-caption{padding:11px 2px 5px;min-height:65px}
+.showcase-caption strong{font-size:.82rem}
+.showcase-caption p{margin:4px 0 0;color:var(--muted);font-size:.72rem;line-height:1.5}
+.showcase-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}
+.showcase-controls>button{width:30px;height:30px;border:1px solid #414650;border-radius:7px;background:#22262d;color:#f1f2f4;cursor:pointer;font-size:1rem}
+.showcase-controls>button:hover{background:#343a44}
+.showcase-dots{display:flex;align-items:center;justify-content:center;gap:7px}
+.showcase-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#555b65;cursor:pointer}
+.showcase-dots button[aria-current=true]{width:19px;border-radius:5px;background:var(--cyan)}
+.showcase-autoplay{font-size:.61rem!important;color:var(--muted);text-align:center;margin:9px 0 0!important}
+.project-image-dialog{width:min(94vw,1100px);max-width:none;max-height:92vh;padding:14px;border:1px solid #4a505a;border-radius:14px;background:#111317;color:#f1f2f4}
+.project-image-dialog::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(5px)}
+.project-image-dialog img{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;margin:0 auto;object-fit:contain}
+.project-image-dialog .dialog-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.project-image-dialog .dialog-top strong{font-size:.85rem}
+.project-image-dialog button{border:1px solid #454b55;background:#242830;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
+.project-image-dialog p{margin:9px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+@media(max-width:720px){.showcase-image-button img{height:190px}}
 </style>
 </head>
 <body>
@@ -54,7 +82,22 @@
 <div class="school-year"><h2>1º ano — Fundamentos e primeiros projetos</h2><span>2022</span></div>
 <p>O primeiro ano foi dedicado à base da informática e aos primeiros contatos com desenvolvimento de software. Os conteúdos foram organizados entre uso do computador, criação de páginas web, lógica de programação e compreensão dos componentes de um sistema.</p>
 <div class="school-grid">
-<article class="school-topic"><div class="school-subtitle">Informática básica</div><h3>Uso do computador e Pacote Office</h3><p>Aprendizado dos recursos essenciais do computador, comandos e atalhos de teclado, organização de arquivos e utilização de ferramentas do Pacote Office para atividades do dia a dia.</p></article>
+<article class="school-topic"><div class="school-subtitle">Informática básica</div><h3>Uso do computador e Pacote Office</h3><p>Aprendizado dos recursos essenciais do computador, comandos e atalhos de teclado, organização de arquivos e utilização de ferramentas do Pacote Office para atividades do dia a dia.</p>
+<div class="project-showcase" aria-label="Apresentação das páginas do Projeto 01">
+  <div class="showcase-heading"><span class="school-subtitle">Projeto 01 • Galeria</span><span class="showcase-counter" id="projectOneCounter">01 / 05</span></div>
+  <button class="showcase-image-button" type="button" id="projectOneZoom" aria-label="Ampliar imagem da página Home do Projeto 01">
+    <img id="projectOneImage" src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj1-home.png" alt="Captura da página inicial do Projeto 01" loading="lazy">
+    <span class="showcase-zoom-hint">Clique para ampliar <span>↗</span></span>
+  </button>
+  <div class="showcase-caption"><strong id="projectOneTitle">Home</strong><p id="projectOneDescription">Página inicial do projeto, com navegação e apresentação do conteúdo.</p></div>
+  <div class="showcase-controls">
+    <button type="button" id="projectOnePrev" aria-label="Ver página anterior">←</button>
+    <div class="showcase-dots" id="projectOneDots" aria-label="Selecionar página"></div>
+    <button type="button" id="projectOneNext" aria-label="Ver próxima página">→</button>
+  </div>
+  <p class="showcase-autoplay">As páginas avançam automaticamente. Use as setas para navegar.</p>
+</div>
+</article>
 <article class="school-topic"><div class="school-subtitle">Desenvolvimento front-end</div><h3>HTML, CSS e Projeto 01</h3><p>Estudo da estrutura de páginas com HTML e da apresentação visual com CSS. No Projeto 01, desenvolvi um site composto por páginas com objetivos diferentes:</p>
 <div class="school-project"><h4>Home</h4><p>Página inicial com menu de navegação, imagem de destaque, mensagem em movimento, atalhos para cadastro e calendário, tabela semanal e conteúdo visual inspirador.</p></div>
 <div class="school-project"><h4>Cadastro</h4><p>Formulário com campos de nome, e-mail e senha, fundo em gradiente e opções para quem já possuía conta ou desejava acessar o login.</p></div>
@@ -110,4 +153,33 @@
 </main>
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+
+<script>
+(function(){
+ const slides=[
+  {title:"Home",file:"proj1-home.png",alt:"Página inicial do Projeto 01",description:"Página inicial com menu de navegação, destaque visual e acesso às demais áreas do site."},
+  {title:"Cadastro",file:"proj1-pag1.png",alt:"Página de cadastro do Projeto 01",description:"Formulário de cadastro com campos de identificação e acesso."},
+  {title:"Calendário",file:"proj1-pag2.png",alt:"Página de calendário do Projeto 01",description:"Página com calendário, elementos visuais e conteúdo organizado."},
+  {title:"Planos",file:"proj1-pag3.png",alt:"Página de planos do Projeto 01",description:"Comparação de planos e apresentação de opções para o usuário."},
+  {title:"Sobre nós",file:"proj1-pag4.png",alt:"Página Sobre nós do Projeto 01",description:"Página institucional para apresentar o projeto e suas informações."}
+ ];
+ const base="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/";
+ const img=document.getElementById("projectOneImage"),title=document.getElementById("projectOneTitle"),desc=document.getElementById("projectOneDescription"),count=document.getElementById("projectOneCounter"),dots=document.getElementById("projectOneDots"),zoom=document.getElementById("projectOneZoom");
+ if(!img||!dots)return;
+ let current=0,timer=null;
+ const dialog=document.createElement("dialog");dialog.className="project-image-dialog";dialog.innerHTML='<div class="dialog-top"><strong id="projectOneDialogTitle"></strong><button type="button" id="projectOneDialogClose">Fechar ✕</button></div><img id="projectOneDialogImage" alt=""><p>Clique em Fechar ou fora da imagem para retornar à página.</p>';document.body.appendChild(dialog);
+ function show(index){current=(index+slides.length)%slides.length;const s=slides[current];img.src=base+s.file;img.alt=s.alt;title.textContent=s.title;desc.textContent=s.description;count.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");zoom.setAttribute("aria-label","Ampliar imagem da página "+s.title);[...dots.children].forEach((b,i)=>b.setAttribute("aria-current",i===current?"true":"false"));}
+ slides.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Ver página "+s.title);b.addEventListener("click",()=>{show(i);restart()});dots.appendChild(b)});
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function start(){stop();timer=setInterval(()=>show(current+1),5500)}
+ function restart(){start()}
+ document.getElementById("projectOnePrev").addEventListener("click",()=>{show(current-1);restart()});
+ document.getElementById("projectOneNext").addEventListener("click",()=>{show(current+1);restart()});
+ const showcase=img.closest(".project-showcase");showcase.addEventListener("mouseenter",stop);showcase.addEventListener("mouseleave",start);showcase.addEventListener("focusin",stop);showcase.addEventListener("focusout",start);
+ zoom.addEventListener("click",()=>{const s=slides[current];document.getElementById("projectOneDialogTitle").textContent=s.title;const large=document.getElementById("projectOneDialogImage");large.src=base+s.file;large.alt=s.alt;if(dialog.showModal)dialog.showModal()});
+ document.getElementById("projectOneDialogClose").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+ show(0);start();
+})();
+</script>
 </body></html>
