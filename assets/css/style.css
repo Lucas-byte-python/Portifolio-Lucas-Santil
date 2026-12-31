@@ -126,3 +126,25 @@ footer{padding:28px 0;color:var(--muted);font:.72rem var(--mono);display:flex;ju
 @media(max-width:900px){.languages-section .language-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.languages-section .language-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.language-card{min-height:145px;padding:16px 8px}.language-icon i{font-size:2.25rem}.language-card span{font-size:.61rem}}
 @media(prefers-reduced-motion:reduce){.language-card,.language-card:before,.language-icon i{transition:none}}
+
+
+/* Leitura dos textos descritivos */
+.hero>div:first-child>p,
+.section-head>p,
+.about-copy p,
+.card>p,
+.skill>p,
+.timeline>div>p,
+.contact-aside>p{
+  text-align:justify;
+  text-justify:inter-word;
+}
+@media(max-width:600px){
+  .hero>div:first-child>p,
+  .section-head>p,
+  .about-copy p,
+  .card>p,
+  .skill>p,
+  .timeline>div>p,
+  .contact-aside>p{ text-align:left; }
+}
