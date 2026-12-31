@@ -69,13 +69,37 @@ if (sectionDock) {
     });
   };
 
+  let dockScrollFrame = null;
   dockLinks.forEach(link => link.addEventListener('click', (event) => {
     const id = link.getAttribute('href').slice(1);
     const target = document.getElementById(id);
     if (!target) return;
     event.preventDefault();
     activateDockLink(id);
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Animate the page position directly, independent of browser reduced-motion settings.
+    if (dockScrollFrame !== null) cancelAnimationFrame(dockScrollFrame);
+    const startY = window.scrollY;
+    const targetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 90);
+    const distance = targetY - startY;
+    const duration = Math.min(1500, Math.max(650, Math.abs(distance) * 0.55));
+    const startTime = performance.now();
+    const easeInOutCubic = progress => progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+    const animateScroll = now => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+      if (progress < 1) {
+        dockScrollFrame = requestAnimationFrame(animateScroll);
+      } else {
+        dockScrollFrame = null;
+        window.scrollTo(0, targetY);
+      }
+    };
+    dockScrollFrame = requestAnimationFrame(animateScroll);
+
     if (window.history && window.history.replaceState) {
       window.history.replaceState(null, '', '#' + id);
     }
