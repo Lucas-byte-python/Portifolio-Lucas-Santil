@@ -52,29 +52,34 @@ if (contactForm) {
 }
 
 
-// Floating social menu: hover on desktop and tap/click on touch devices.
-const socialDock = document.getElementById('socialDock');
-const socialDockToggle = document.getElementById('socialDockToggle');
-if (socialDock && socialDockToggle) {
-  socialDockToggle.addEventListener('click', () => {
-    const isOpen = socialDock.classList.toggle('is-open');
-    socialDockToggle.setAttribute('aria-expanded', String(isOpen));
-    socialDockToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de redes sociais' : 'Abrir menu de redes sociais');
-  });
+// Floating section navigation: highlight the section currently in view.
+const sectionDock = document.getElementById('sectionDock');
+if (sectionDock) {
+  const dockLinks = [...sectionDock.querySelectorAll('.section-dock-link')];
+  const dockSections = dockLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
 
-  document.addEventListener('click', (event) => {
-    if (!socialDock.contains(event.target)) {
-      socialDock.classList.remove('is-open');
-      socialDockToggle.setAttribute('aria-expanded', 'false');
-      socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
-    }
-  });
-
-  socialDock.querySelectorAll('.social-tile').forEach(link => {
-    link.addEventListener('click', () => {
-      socialDock.classList.remove('is-open');
-      socialDockToggle.setAttribute('aria-expanded', 'false');
-      socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
+  const activateDockLink = (id) => {
+    dockLinks.forEach(link => {
+      const active = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
-  });
+  };
+
+  dockLinks.forEach(link => link.addEventListener('click', () => {
+    const id = link.getAttribute('href').slice(1);
+    activateDockLink(id);
+  }));
+
+  if ('IntersectionObserver' in window) {
+    const dockObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) activateDockLink(visible.target.id);
+    }, {rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6]});
+    dockSections.forEach(section => dockObserver.observe(section));
+  }
 }
