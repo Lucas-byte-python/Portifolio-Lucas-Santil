@@ -69,9 +69,16 @@ if (sectionDock) {
     });
   };
 
-  dockLinks.forEach(link => link.addEventListener('click', () => {
+  dockLinks.forEach(link => link.addEventListener('click', (event) => {
     const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
     activateDockLink(id);
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '#' + id);
+    }
   }));
 
   if ('IntersectionObserver' in window) {
