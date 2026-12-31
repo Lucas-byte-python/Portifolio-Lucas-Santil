@@ -42,7 +42,7 @@
 .showcase-heading .school-subtitle{margin:0;font-size:.62rem}
 .showcase-counter{font:.65rem var(--mono);color:var(--muted);white-space:nowrap}
 .showcase-image-button{position:relative;display:block;width:100%;padding:0;border:1px solid #343840;border-radius:8px;overflow:hidden;background:#090a0c;cursor:zoom-in}
-.showcase-image-button img{display:block;width:100%;height:205px;object-fit:contain;transition:transform .18s ease,opacity .12s ease}
+.showcase-image-button img{display:block;width:100%;height:205px;object-fit:contain;transition:transform .45s ease,opacity .55s ease}
 .showcase-image-button:hover img{transform:scale(1.025)}
 .showcase-zoom-hint{position:absolute;right:9px;bottom:9px;padding:6px 9px;border-radius:6px;background:rgba(8,10,12,.86);border:1px solid #454a53;color:#e8eaee;font-size:.63rem}
 .showcase-zoom-hint span{margin-left:5px}
@@ -95,7 +95,7 @@
     <div class="showcase-dots" id="projectOneDots" aria-label="Selecionar página"></div>
     <button type="button" id="projectOneNext" aria-label="Ver próxima página">→</button>
   </div>
-  <p class="showcase-autoplay">Avanço automático a cada 4,2 segundos. Ao usar as setas, a troca automática pausa.</p>
+  <p class="showcase-autoplay">Avanço automático a cada 3 segundos. Use as setas ou os indicadores para escolher uma página.</p>
 </div>
 </article>
 <article class="school-topic"><div class="school-subtitle">Desenvolvimento front-end</div><h3>HTML, CSS e Projeto 01</h3><p>Estudo da estrutura de páginas com HTML e da apresentação visual com CSS. No Projeto 01, desenvolvi um site composto por páginas com objetivos diferentes:</p>
@@ -167,37 +167,47 @@
  const $=id=>document.getElementById(id);
  const img=$("projectOneImage"),title=$("projectOneTitle"),desc=$("projectOneDescription"),count=$("projectOneCounter"),dots=$("projectOneDots"),zoom=$("projectOneZoom"),prev=$("projectOnePrev"),next=$("projectOneNext");
  if(!img||!title||!desc||!count||!dots||!zoom||!prev||!next)return;
- let current=0,timer=null,manualPause=false;
+ let current=0,timer=null,hoverPaused=false,focusPaused=false;
  slides.forEach(s=>{const preload=new Image();preload.src=base+s.file});
- const dialog=document.createElement("dialog");dialog.className="project-image-dialog";dialog.innerHTML='<div class="dialog-top"><strong id="projectOneDialogTitle"></strong><button type="button" id="projectOneDialogClose">Fechar ✕</button></div><img id="projectOneDialogImage" alt=""><p>Clique em Fechar ou fora da imagem para retornar à página.</p>';document.body.appendChild(dialog);
+ const dialog=document.createElement("dialog");dialog.className="project-image-dialog";dialog.innerHTML='<div class="dialog-top"><strong id="projectOneDialogTitle"></strong><button type="button" id="projectOneDialogClose">Fechar ✕</button></div><img id="projectOneDialogImage" alt=""><p>Use as setas do teclado ← → para navegar pelas imagens. Pressione Esc ou clique em Fechar para sair.</p>';document.body.appendChild(dialog);
+ function updateImage(element,s){
+  element.style.opacity="0";
+  element.onload=()=>{element.style.opacity="1"};
+  element.onerror=()=>{element.style.opacity="1"};
+  element.src=base+s.file;element.alt=s.alt;
+  if(element.complete)requestAnimationFrame(()=>element.style.opacity="1");
+ }
  function show(index){
   current=(index+slides.length)%slides.length;
   const s=slides[current];
-  img.style.opacity=".25";
-  const source=base+s.file;
-  const probe=new Image();
-  probe.onload=()=>{img.src=source;img.alt=s.alt;img.style.opacity="1"};
-  probe.onerror=()=>{img.alt="Não foi possível carregar a imagem: "+s.title;img.style.opacity="1"};
-  probe.src=source;
+  updateImage(img,s);
   title.textContent=s.title;desc.textContent=s.description;
   count.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
   zoom.setAttribute("aria-label","Ampliar imagem da página "+s.title);
   Array.from(dots.children).forEach((b,i)=>b.setAttribute("aria-current",i===current?"true":"false"));
+  if(dialog.open){$("projectOneDialogTitle").textContent=s.title;updateImage($("projectOneDialogImage"),s)}
  }
- slides.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Mostrar página "+s.title);b.addEventListener("click",()=>{manualPause=true;stop();show(i)});dots.appendChild(b)});
+ slides.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Mostrar página "+s.title);b.addEventListener("click",()=>{show(i);restart()});dots.appendChild(b)});
  function stop(){if(timer){clearInterval(timer);timer=null}}
- function start(){stop();if(!manualPause)timer=setInterval(()=>show(current+1),4200)}
- function move(step){manualPause=true;stop();show(current+step)}
+ function start(){stop();if(!hoverPaused&&!focusPaused)timer=setInterval(()=>show(current+1),3000)}
+ function restart(){stop();start()}
+ function move(step){show(current+step);restart()}
  prev.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(-1)});
  next.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(1)});
  const showcase=img.closest(".project-showcase");
- showcase.addEventListener("mouseenter",stop);
- showcase.addEventListener("mouseleave",start);
- showcase.addEventListener("focusin",stop);
- showcase.addEventListener("focusout",start);
- zoom.addEventListener("click",()=>{const s=slides[current];$("projectOneDialogTitle").textContent=s.title;const large=$("projectOneDialogImage");large.src=base+s.file;large.alt=s.alt;if(dialog.showModal)dialog.showModal()});
- $("projectOneDialogClose").addEventListener("click",()=>dialog.close());
- dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+ showcase.addEventListener("mouseenter",()=>{hoverPaused=true;stop()});
+ showcase.addEventListener("mouseleave",()=>{hoverPaused=false;start()});
+ showcase.addEventListener("focusin",()=>{focusPaused=true;stop()});
+ showcase.addEventListener("focusout",e=>{if(!showcase.contains(e.relatedTarget)){focusPaused=false;start()}});
+ zoom.addEventListener("click",()=>{const s=slides[current];$("projectOneDialogTitle").textContent=s.title;updateImage($("projectOneDialogImage"),s);if(dialog.showModal)dialog.showModal();stop()});
+ $("projectOneDialogClose").addEventListener("click",()=>{dialog.close();start()});
+ dialog.addEventListener("click",e=>{if(e.target===dialog){dialog.close();start()}});
+ dialog.addEventListener("close",start);
+ document.addEventListener("keydown",e=>{
+  if(!dialog.open)return;
+  if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+ });
  show(0);start();
 })();
 </script>
