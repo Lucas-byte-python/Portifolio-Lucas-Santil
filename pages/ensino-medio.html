@@ -167,7 +167,7 @@
  const $=id=>document.getElementById(id);
  const img=$("projectOneImage"),title=$("projectOneTitle"),desc=$("projectOneDescription"),count=$("projectOneCounter"),dots=$("projectOneDots"),zoom=$("projectOneZoom"),prev=$("projectOnePrev"),next=$("projectOneNext");
  if(!img||!title||!desc||!count||!dots||!zoom||!prev||!next)return;
- let current=0,timer=null,hoverPaused=false,focusPaused=false;
+ let current=0,timer=null;
  slides.forEach(s=>{const preload=new Image();preload.src=base+s.file});
  const dialog=document.createElement("dialog");dialog.className="project-image-dialog";dialog.innerHTML='<div class="dialog-top"><strong id="projectOneDialogTitle"></strong><button type="button" id="projectOneDialogClose">Fechar ✕</button></div><img id="projectOneDialogImage" alt=""><p>Use as setas do teclado ← → para navegar pelas imagens. Pressione Esc ou clique em Fechar para sair.</p>';document.body.appendChild(dialog);
  function updateImage(element,s){
@@ -189,16 +189,13 @@
  }
  slides.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Mostrar página "+s.title);b.addEventListener("click",()=>{show(i);restart()});dots.appendChild(b)});
  function stop(){if(timer){clearInterval(timer);timer=null}}
- function start(){stop();if(!hoverPaused&&!focusPaused)timer=setInterval(()=>show(current+1),3000)}
+ function start(){stop();if(!dialog.open)timer=setInterval(()=>show(current+1),3000)}
  function restart(){stop();start()}
  function move(step){show(current+step);restart()}
  prev.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(-1)});
  next.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(1)});
  const showcase=img.closest(".project-showcase");
- showcase.addEventListener("mouseenter",()=>{hoverPaused=true;stop()});
- showcase.addEventListener("mouseleave",()=>{hoverPaused=false;start()});
- showcase.addEventListener("focusin",()=>{focusPaused=true;stop()});
- showcase.addEventListener("focusout",e=>{if(!showcase.contains(e.relatedTarget)){focusPaused=false;start()}});
+ 
  zoom.addEventListener("click",()=>{const s=slides[current];$("projectOneDialogTitle").textContent=s.title;updateImage($("projectOneDialogImage"),s);if(dialog.showModal)dialog.showModal();stop()});
  $("projectOneDialogClose").addEventListener("click",()=>{dialog.close();start()});
  dialog.addEventListener("click",e=>{if(e.target===dialog){dialog.close();start()}});
