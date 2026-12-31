@@ -83,3 +83,27 @@ if (sectionDock) {
     dockSections.forEach(section => dockObserver.observe(section));
   }
 }
+
+
+// Share menu interactions (desktop hover and mobile tap).
+const socialDock = document.getElementById('socialDock');
+const socialDockToggle = document.getElementById('socialDockToggle');
+if (socialDock && socialDockToggle) {
+  socialDockToggle.addEventListener('click', () => {
+    const isOpen = socialDock.classList.toggle('is-open');
+    socialDockToggle.setAttribute('aria-expanded', String(isOpen));
+    socialDockToggle.setAttribute('aria-label', isOpen ? 'Fechar menu de redes sociais' : 'Abrir menu de redes sociais');
+  });
+  document.addEventListener('click', event => {
+    if (!socialDock.contains(event.target)) {
+      socialDock.classList.remove('is-open');
+      socialDockToggle.setAttribute('aria-expanded', 'false');
+      socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
+    }
+  });
+  socialDock.querySelectorAll('.social-tile').forEach(link => link.addEventListener('click', () => {
+    socialDock.classList.remove('is-open');
+    socialDockToggle.setAttribute('aria-expanded', 'false');
+    socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
+  }));
+}
