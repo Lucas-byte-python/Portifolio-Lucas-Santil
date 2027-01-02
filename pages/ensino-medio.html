@@ -18,6 +18,9 @@
 .school-section h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.06em;margin:0 0 8px}
 .school-section>p{max-width:800px;color:var(--muted);font-size:.88rem}
 .school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.year-programming-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:14px;grid-column:1/-1}
+.year-programming-layout>.school-topic{min-width:0}
+@media(max-width:720px){.year-programming-layout{grid-template-columns:1fr}}
 .school-topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 .school-topic h3{margin:0 0 8px;font-size:1rem}
 .school-topic p,.school-topic li{color:var(--muted);font-size:.82rem}
@@ -268,6 +271,7 @@
 <p class="year-project-note">Além da competição, o evento permitiu conhecer outros projetos apresentados por alunos, trocar experiências e observar como ideias de programação e eletrônica podem se transformar em protótipos funcionais.</p>
 </article>
 
+<div class="year-programming-layout">
 <article class="school-topic">
 <div class="school-subtitle">Programação em Python</div>
 <h3>Programação Orientada a Objetos</h3>
@@ -316,7 +320,7 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 </div>
 </article>
 
-<article class="school-topic school-wide">
+<article class="school-topic">
 <div class="school-subtitle">Projeto prático · Back-end e banco de dados</div>
 <h3>Python e lógica de programação</h3>
 <p>Desenvolvimento de um projeto prático integrando Python a um banco de dados MySQL. A atividade trabalhou a comunicação entre a aplicação e a base de dados, utilizando comandos SQL para criar estruturas, inserir registros e consultar informações.</p>
@@ -327,6 +331,8 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 <a href="https://github.com/Lucas-byte-python/Python-MySQL" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub <span>↗</span></a>
 </div>
 </div>
+</div>
+
 </article>
 
 <article class="school-topic">
