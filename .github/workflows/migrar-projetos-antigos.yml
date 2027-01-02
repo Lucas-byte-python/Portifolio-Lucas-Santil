@@ -1,4 +1,4 @@
-name: Migrar Projeto 02 do portfólio antigo
+name: Migrar projetos do portfólio antigo
 
 on:
   push:
@@ -22,20 +22,20 @@ jobs:
       - name: Baixar portfólio antigo
         run: git clone --depth 1 https://github.com/Lucas-byte-python/My-Portifolio-2024.git /tmp/portfolio-antigo
 
-      - name: Copiar somente o Projeto 02
+      - name: Copiar Projeto 03 completo
         run: |
-          test -d "/tmp/portfolio-antigo/Projeto 02"
-          mkdir -p "Projeto 02"
-          cp -a "/tmp/portfolio-antigo/Projeto 02/." "Projeto 02/"
+          test -d "/tmp/portfolio-antigo/Projeto 03"
+          mkdir -p "Projeto 03"
+          cp -a "/tmp/portfolio-antigo/Projeto 03/." "Projeto 03/"
 
       - name: Registrar migração no GitHub
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "Projeto 02"
+          git add "Projeto 03"
           if git diff --cached --quiet; then
             echo "Nenhuma alteração para registrar."
           else
-            git commit -m "Migra Projeto 02 do portfólio antigo"
+            git commit -m "Migra Projeto 03 completo do portfólio antigo"
             git push
           fi
