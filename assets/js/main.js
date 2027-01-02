@@ -138,3 +138,29 @@ if (socialDock && socialDockToggle) {
     socialDockToggle.setAttribute('aria-label', 'Abrir menu de redes sociais');
   }));
 }
+
+
+// Theme switcher: keeps the visitor's choice between page visits.
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('lucas-portfolio-theme');
+const applyTheme = (theme) => {
+  document.body.dataset.theme = theme;
+  if (themeToggle) {
+    const isLight = theme === 'light';
+    themeToggle.innerHTML = isLight
+      ? '<span aria-hidden="true">◐</span><span class="theme-label">Dark</span>'
+      : '<span aria-hidden="true">☼</span><span class="theme-label">Claro</span>';
+    themeToggle.setAttribute('aria-label', isLight ? 'Ativar tema escuro' : 'Ativar tema claro');
+    themeToggle.setAttribute('title', isLight ? 'Mudar para tema escuro' : 'Mudar para tema claro');
+  }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#d5d7da' : '#101114');
+};
+applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const nextTheme = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('lucas-portfolio-theme', nextTheme);
+    applyTheme(nextTheme);
+  });
+}
