@@ -190,9 +190,10 @@
 </style>
 </head>
 <body>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
 <header><nav class="wrap subnav">
 <a class="brand" href="../index.html" aria-label="Voltar ao portfólio">LS<span>.</span></a>
-<div class="subnav-links"><a href="ensino-medio.html">Ensino Médio (TI)</a><a href="certificados.html">Certificados Obtidos</a><a href="projetos.html">Projetos Realizados</a></div>
+<div class="subnav-links navlinks" id="navLinks"><a href="ensino-medio.html">Ensino Médio (TI)</a><a href="certificados.html">Certificados Obtidos</a><a href="projetos.html">Projetos Realizados</a></div>
 <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual" aria-live="polite"></time><script>
 (function atualizarData() {
     var elemento = document.getElementById("dataAtual");
@@ -206,15 +207,18 @@
         year: "numeric"
     });
 })();
-</script></div></nav></header>
+</script></div>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema claro" title="Alternar tema"><span aria-hidden="true">☼</span><span class="theme-label">Claro</span></button>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+</nav></header>
 <main class="wrap archive-main">
-<div class="archive-intro">
+<div class="archive-intro" id="inicio">
 <div class="mono">FORMAÇÃO • 2022—2024</div>
 <h1>Ensino Médio<br><span>com formação em TI.</span></h1>
 <p>Uma visão resumida do que estudei e desenvolvi ao longo dos três anos do ensino médio, reunindo fundamentos de informática, programação, projetos web, robótica, banco de dados e minha experiência de estágio.</p>
 </div>
 
-<section class="school-section">
+<section class="school-section" id="ano1">
 <div class="school-year"><h2>1º ano — Fundamentos e Primeiro Projeto</h2><span>2022</span></div>
 <p>O primeiro ano foi dedicado à base da informática e aos primeiros contatos com desenvolvimento de software. Os conteúdos foram organizados entre uso do computador, criação de páginas web, lógica de programação e compreensão dos componentes de um sistema.</p>
 <div class="school-grid">
@@ -288,7 +292,7 @@
 </div>
 </section>
 
-<section class="school-section">
+<section class="school-section" id="ano2">
 <div class="school-year"><h2>2º ano — Programação, Robótica e Aplicações</h2><span>2023</span></div>
 <p>No segundo ano, aprofundei os conhecimentos em programação, desenvolvimento web, banco de dados, sistemas e robótica. O período também foi marcado por dois projetos principais: um site educativo de Matemática, desenvolvido no primeiro semestre, e um site institucional para uma transportadora, desenvolvido no segundo semestre.</p>
 
@@ -462,7 +466,7 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 </article>
 </div>
 </section>
-<section class="school-section">
+<section class="school-section" id="ano3">
 <div class="school-year"><h2>3º ano — Experiência de estágio em TI</h2><span>Agosto—Dezembro de 2024</span></div>
 <p>Durante o terceiro ano, tive uma experiência de estágio vinculada ao C-Jovem, na EEMTI Albaniza Rocha Sarasate, atuando no apoio às atividades de Tecnologia da Informação.</p>
 <div class="school-grid">
@@ -481,6 +485,21 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 <a class="related-card" href="../index.html"><span class="related-icon">⌂</span><span><b>Voltar ao portfólio</b><small>Retorne à página principal.</small></span><strong>↗</strong></a>
 </div>
 </main>
+<nav class="section-dock" id="sectionDock" aria-label="Navegação pelas seções do Ensino Médio">
+<a class="section-dock-link is-active" href="#inicio" aria-label="Início" title="Início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg><span>Início</span></a>
+<a class="section-dock-link" href="#ano1" aria-label="1º ano" title="1º ano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg><span>1º ano</span></a>
+<a class="section-dock-link" href="#ano2" aria-label="2º ano" title="2º ano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg><span>2º ano</span></a>
+<a class="section-dock-link" href="#ano3" aria-label="3º ano" title="3º ano"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg><span>3º ano</span></a>
+</nav>
+<div class="social-dock" id="socialDock">
+<div class="social-dock-items" aria-label="Redes e contato">
+<a class="social-tile social-instagram" href="https://www.instagram.com/lucas_santil/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.7" r="1"/></svg></a>
+<a class="social-tile social-linkedin" href="https://www.linkedin.com/in/lucas-de-sousa-santil-1ab7ab2b3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5V19M5 5.2v.1M10 19v-6.1c0-2.2 1.2-3.5 3.1-3.5s3 1.3 3 3.5V19M10 10v9"/><circle cx="5" cy="5.2" r="1"/></svg></a>
+<a class="social-tile social-github" href="https://github.com/Lucas-byte-python" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.2 1.3-4.2-2.1-5.9-2.5M15 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.1S17.2 2.6 15 4a12 12 0 0 0-6 0C6.8 2.6 5.7 2.9 5.7 2.9A4.3 4.3 0 0 0 5.6 6a4.7 4.7 0 0 0-1.3 3.6c0 4.7 2.8 5.7 5.5 6A2.8 2.8 0 0 0 9 17.8V21"/></svg></a>
+<a class="social-tile social-email" href="../index.html#contato" aria-label="Contato" title="Contato"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
+</div>
+<button class="social-dock-toggle" id="socialDockToggle" type="button" aria-label="Abrir menu de redes sociais" aria-expanded="false" aria-controls="socialDock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.5-4.5M8.2 13.2l7.5 4.5"/></svg></button>
+</div>
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 <script>
@@ -632,4 +651,5 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 </script>
 
 
+<script src="../assets/js/main.js" defer></script>
 </body></html>
