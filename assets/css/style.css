@@ -55,6 +55,8 @@ section{padding:110px 0;border-top:1px solid var(--line)}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .tag{font:.68rem var(--mono);padding:6px 9px;border:1px solid var(--line);border-radius:5px;color:#c2c6ce}
 .card-link{display:inline-block;margin-top:22px;color:var(--blue);font-size:.84rem}
+.card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:22px}
+.card-actions .card-link{margin-top:0}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .skill{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,transform .2s}
 .skill:hover{border-color:rgba(194,198,206,.35);transform:translateY(-3px)}
