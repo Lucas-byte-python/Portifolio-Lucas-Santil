@@ -26,14 +26,17 @@
 .school-topic li+li{margin-top:5px}
 .school-illustration{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#111317}
 .school-illustration img{display:block;width:100%;height:clamp(150px,19vw,205px);object-fit:cover;transition:transform .35s ease}
-.hardware-illustration img{height:auto;max-height:360px;object-fit:contain}
-.hardware-illustration:hover img{transform:none}
 .school-illustration:hover img{transform:scale(1.025)}
 .school-illustration figcaption{padding:7px 10px;color:var(--muted);font-size:.62rem}
 .school-illustration figcaption a{color:var(--cyan);text-decoration:none}
 .school-illustration figcaption a:hover{text-decoration:underline}
 .school-subtitle{font:.7rem var(--mono);color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
 .school-wide{grid-column:1/-1}
+.school-insight{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:100%;overflow:hidden;background:linear-gradient(145deg,rgba(22,140,244,.09),rgba(21,84,223,.025));}
+.school-insight h3{max-width:390px;font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.3}
+.school-insight>p:not(.insight-signature){max-width:440px;line-height:1.75}
+.insight-mark{font:7rem/1 Georgia,serif;color:var(--cyan);opacity:.22;margin-top:8px;height:58px}
+.insight-signature{margin-top:20px!important;font:.58rem var(--mono);letter-spacing:.12em;color:var(--cyan);}
 .school-year{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
 .school-year span{font:.7rem var(--mono);color:var(--cyan)}
 .school-project{padding:17px 0;border-bottom:1px solid var(--line)}
@@ -140,12 +143,13 @@
 <figcaption>Google Colab e Jupyter · ambientes de desenvolvimento</figcaption>
 </figure>
 </article>
-<article class="school-topic school-wide"><div class="school-subtitle">Fundamentos de tecnologia</div><h3>Manipulando hardware e software</h3><p>Estudo da diferença entre hardware — as partes físicas do computador, como processador, memória, placa-mãe, armazenamento e periféricos — e software, que corresponde aos sistemas, aplicativos e instruções que executam tarefas no equipamento. Também foram exploradas as relações entre os componentes e os programas utilizados.</p>
-<figure class="school-illustration hardware-illustration">
+<article class="school-topic"><div class="school-subtitle">Fundamentos de tecnologia</div><h3>Manipulando hardware e software</h3><p>Estudo da diferença entre hardware — as partes físicas do computador, como processador, memória, placa-mãe, armazenamento e periféricos — e software, que corresponde aos sistemas, aplicativos e instruções que executam tarefas no equipamento. Também foram exploradas as relações entre os componentes e os programas utilizados.</p>
+<figure class="school-illustration">
 <img src="../img/hardware-software.jpg" alt="Representação de hardware e software" loading="lazy">
 <figcaption>Hardware e software · fundamentos de tecnologia</figcaption>
 </figure>
 </article>
+<article class="school-topic school-insight"><div class="school-subtitle">Uma ideia para guardar</div><h3>Hardware dá forma. Software dá função.</h3><p>Um computador ganha vida quando suas peças físicas e seus programas trabalham juntos. É essa integração que transforma componentes e códigos em ferramentas capazes de resolver problemas, facilitar tarefas e criar novas possibilidades.</p><div class="insight-mark" aria-hidden="true">“</div><p class="insight-signature">TECNOLOGIA • CONHECIMENTO • CRIAÇÃO</p></article>
 </div>
 </section>
 
