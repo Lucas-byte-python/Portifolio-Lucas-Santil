@@ -24,6 +24,12 @@
 .school-topic p{margin:0}
 .school-topic ul{margin:9px 0 0;padding-left:19px}
 .school-topic li+li{margin-top:5px}
+.school-illustration{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#111317}
+.school-illustration img{display:block;width:100%;height:clamp(150px,19vw,205px);object-fit:cover;transition:transform .35s ease}
+.school-illustration:hover img{transform:scale(1.025)}
+.school-illustration figcaption{padding:7px 10px;color:var(--muted);font-size:.62rem}
+.school-illustration figcaption a{color:var(--cyan);text-decoration:none}
+.school-illustration figcaption a:hover{text-decoration:underline}
 .school-subtitle{font:.7rem var(--mono);color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
 .school-wide{grid-column:1/-1}
 .school-year{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
@@ -89,6 +95,10 @@
 <p>O primeiro ano foi dedicado à base da informática e aos primeiros contatos com desenvolvimento de software. Os conteúdos foram organizados entre uso do computador, criação de páginas web, lógica de programação e compreensão dos componentes de um sistema.</p>
 <div class="school-grid">
 <article class="school-topic"><div class="school-subtitle">Informática básica</div><h3>Uso do computador e Pacote Office</h3><p>Aprendizado dos recursos essenciais do computador, comandos e atalhos de teclado, organização de arquivos e utilização de ferramentas do Pacote Office para atividades do dia a dia.</p>
+<figure class="school-illustration">
+<img src="https://cls-computer.de/blog/wp-content/uploads/2025/02/Buro-PC.webp" alt="Estação de trabalho com computador e teclado em um ambiente organizado" loading="lazy">
+<figcaption>Ambiente de informática e produtividade · <a href="https://cls-computer.de/blog/der-ideale-pc-fur-reibungsloses-arbeiten-im-buro/" target="_blank" rel="noopener noreferrer">Fonte da imagem</a></figcaption>
+</figure>
 <div class="project-showcase" aria-label="Apresentação das páginas do Projeto 01">
   <div class="showcase-heading"><span class="school-subtitle">Projeto 01 • Galeria</span><span class="showcase-counter" id="projectOneCounter">01 / 06</span></div>
   <button class="showcase-image-button" type="button" id="projectOneZoom" aria-label="Ampliar imagem da página Home do Projeto 01">
@@ -116,9 +126,24 @@
 <div class="school-project"><h4>Planos</h4><p>Tabela comparativa de planos, destacando benefícios incluídos e não incluídos, com botão para selecionar uma opção.</p></div>
 <div class="school-project"><h4>Sobre nós</h4><p>Página institucional com título, imagens, textos e recursos de vídeo para apresentar informações de forma visual e organizada.</p></div>
 </article>
-<article class="school-topic"><div class="school-subtitle">Desenvolvimento back-end</div><h3>Python e lógica de programação</h3><p>Introdução ao Python e ao pensamento algorítmico: decomposição de problemas, sequência de instruções, estruturas de controle e construção de soluções passo a passo.</p></article>
-<article class="school-topic"><div class="school-subtitle">Ambientes de desenvolvimento</div><h3>Ferramentas utilizadas</h3><p>Prática de programação em notebooks e ambientes interativos com Jupyter, por meio do Anaconda, e Google Colab, que permite escrever e executar Python no navegador.</p></article>
-<article class="school-topic school-wide"><div class="school-subtitle">Fundamentos de tecnologia</div><h3>Manipulando hardware e software</h3><p>Estudo da diferença entre hardware — as partes físicas do computador, como processador, memória, placa-mãe, armazenamento e periféricos — e software, que corresponde aos sistemas, aplicativos e instruções que executam tarefas no equipamento. Também foram exploradas as relações entre os componentes e os programas utilizados.</p></article>
+<article class="school-topic"><div class="school-subtitle">Desenvolvimento back-end</div><h3>Python e lógica de programação</h3><p>Introdução ao Python e ao pensamento algorítmico: decomposição de problemas, sequência de instruções, estruturas de controle e construção de soluções passo a passo.</p>
+<figure class="school-illustration">
+<img src="https://ag.pl/damianpic/uploads/2026/03/20260311_88f2c3c6ab75_freepik_terminal-kod-na-ekranie-zblizenie.webp" alt="Código Python exibido em um editor de programação" loading="lazy">
+<figcaption>Programação em Python · <a href="https://www.ag.pl/jaki-laptop-do-programowania-w-2026-poleasingowy-outletowy-czy-nowy-szczere-porownanie-od-sprzedawcy-ktory-codziennie-dorad-n-83.html" target="_blank" rel="noopener noreferrer">Fonte da imagem</a></figcaption>
+</figure>
+</article>
+<article class="school-topic"><div class="school-subtitle">Ambientes de desenvolvimento</div><h3>Ferramentas utilizadas</h3><p>Prática de programação em notebooks e ambientes interativos com Jupyter, por meio do Anaconda, e Google Colab, que permite escrever e executar Python no navegador.</p>
+<figure class="school-illustration">
+<img src="https://liora.io/app/uploads/2026/06/python-google-colab-execution-code-1440x680.jpg" alt="Notebook com código Python em um ambiente Google Colab" loading="lazy">
+<figcaption>Ambiente interativo de programação · <a href="https://www.liora.io/python-avec-google-colab" target="_blank" rel="noopener noreferrer">Fonte da imagem</a></figcaption>
+</figure>
+</article>
+<article class="school-topic school-wide"><div class="school-subtitle">Fundamentos de tecnologia</div><h3>Manipulando hardware e software</h3><p>Estudo da diferença entre hardware — as partes físicas do computador, como processador, memória, placa-mãe, armazenamento e periféricos — e software, que corresponde aos sistemas, aplicativos e instruções que executam tarefas no equipamento. Também foram exploradas as relações entre os componentes e os programas utilizados.</p>
+<figure class="school-illustration">
+<img src="https://static.chillblast.com/images/blog/e17b8a36399dd032f2158f7655feb28d1500x843.png" alt="Placa-mãe de computador com processador e módulos de memória" loading="lazy">
+<figcaption>Componentes físicos de um computador · <a href="https://www.chillblast.com/blog/chipset-buyer-s-guide-for-amd-and-intel-pcs" target="_blank" rel="noopener noreferrer">Fonte da imagem</a></figcaption>
+</figure>
+</article>
 </div>
 </section>
 
