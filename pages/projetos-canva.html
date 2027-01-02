@@ -85,5 +85,20 @@
 </main>
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
-<script src="../assets/js/header-date.js?v=20270102-2" defer></script>
+<script>
+/* Data atual — mesma função utilizada no sistema Astroagro */
+function atualizarData() {
+  const agora = new Date();
+  const elemento = document.getElementById("headerDate");
+  if (!elemento) return;
+  elemento.textContent = agora.toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  });
+}
+
+atualizarData();
+</script>
 </body></html>
