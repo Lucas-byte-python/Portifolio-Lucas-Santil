@@ -32,17 +32,18 @@
 <header><nav class="wrap">
   <a class="brand" href="#inicio" aria-label="Lucas Santil, início">LS<span>.</span></a>
   <div class="navlinks" id="navLinks"><a href="pages/ensino-medio.html">Ensino Médio (TI)</a><a href="pages/certificados.html">Certificados Obtidos</a><a href="pages/projetos.html">Projetos Realizados</a></div>
-  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual">Carregando data…</time><script>
-(function () {
-    var data = document.getElementById("dataAtual");
-    if (data) {
-        data.textContent = new Date().toLocaleDateString("pt-BR", {
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        });
-    }
+  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual" aria-live="polite"></time><script>
+(function atualizarData() {
+    var elemento = document.getElementById("dataAtual");
+    if (!elemento) return;
+
+    var agora = new Date();
+    elemento.textContent = agora.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
 })();
 </script></div>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema claro" title="Alternar tema"><span aria-hidden="true">☼</span><span class="theme-label">Claro</span></button>
