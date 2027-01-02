@@ -33,7 +33,7 @@
 <header><nav class="wrap subnav">
 <a class="brand" href="../index.html" aria-label="Voltar ao portfólio">LS<span>.</span></a>
 <div class="subnav-links"><a href="ensino-medio.html">Ensino Médio (TI)</a><a href="certificados.html">Certificados Obtidos</a><a href="projetos.html">Projetos Realizados</a></div>
-<div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="headerDate">Carregando data…</time></div></nav></header>
+<div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual">Carregando data…</time></div></nav></header>
 <main class="wrap archive-main">
 <div class="archive-intro canva-intro">
 <div class="mono">PORTFÓLIO • DESIGN DIGITAL</div>
@@ -86,18 +86,34 @@
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 <script>
-/* Data atual — mesma função utilizada no sistema Astroagro */
+/* =========================
+   DATA
+========================= */
+
 function atualizarData() {
-  const agora = new Date();
-  const elemento = document.getElementById("headerDate");
-  if (!elemento) return;
-  elemento.textContent = agora.toLocaleDateString("pt-BR", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
+
+    const agora =
+        new Date();
+
+    document.getElementById(
+        "dataAtual"
+    ).textContent =
+
+        agora.toLocaleDateString(
+            "pt-BR",
+            {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }
+        );
 }
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
 
 atualizarData();
 </script>
