@@ -32,17 +32,18 @@
 <header><nav class="wrap subnav">
 <a class="brand" href="../index.html" aria-label="Voltar ao portfólio">LS<span>.</span></a>
 <div class="subnav-links"><a href="ensino-medio.html">Ensino Médio (TI)</a><a href="certificados.html">Certificados Obtidos</a><a href="projetos.html">Projetos Realizados</a></div>
-<div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual">Carregando data…</time><script>
-(function () {
-    var data = document.getElementById("dataAtual");
-    if (data) {
-        data.textContent = new Date().toLocaleDateString("pt-BR", {
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        });
-    }
+<div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual" aria-live="polite"></time><script>
+(function atualizarData() {
+    var elemento = document.getElementById("dataAtual");
+    if (!elemento) return;
+
+    var agora = new Date();
+    elemento.textContent = agora.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
 })();
 </script></div></nav></header>
 <main class="wrap archive-main">
