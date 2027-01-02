@@ -239,7 +239,7 @@
 <div class="year-project-gallery arduino-gallery">
 <figure><img src="https://blog.arduino.cc/wp-content/uploads/2023/02/Arduino_DAY2020_Logotype-1024x475.png" alt="Identidade visual do Arduino Day" loading="lazy"><figcaption>Arduino Day · encontro de tecnologia e criatividade</figcaption></figure>
 <figure><img src="https://makerworkslab.in/projects/projectimages/line_follower_robot.webp" alt="Exemplo ilustrativo de carrinho robótico seguidor de linha" loading="lazy"><figcaption>Carrinho seguidor de linha · imagem ilustrativa</figcaption></figure>
-<figure class="arduino-certificate"><a href="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" alt="Certificado de participação no Arduino Day" loading="lazy"></a><figcaption>Meu certificado de participação · Arduino Day</figcaption></figure>
+<figure class="arduino-certificate"><a href="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" class="arduino-certificate-zoom" aria-label="Ampliar certificado do Arduino Day"><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" alt="Certificado de participação no Arduino Day" loading="lazy"></a><figcaption>Meu certificado de participação · Arduino Day</figcaption></figure>
 </div>
 <p class="year-project-note">Além da competição, o evento permitiu conhecer outros projetos apresentados por alunos, trocar experiências e observar como ideias de programação e eletrônica podem se transformar em protótipos funcionais.</p>
 </article>
@@ -403,4 +403,20 @@
  show(0);start();
 })();
 </script>
+
+<script>
+(function(){
+ const link=document.querySelector(".arduino-certificate-zoom");
+ if(!link)return;
+ const dialog=document.createElement("dialog");
+ dialog.className="project-image-dialog";
+ dialog.setAttribute("aria-label","Certificado do Arduino Day ampliado");
+ dialog.innerHTML='<div class="dialog-top"><strong>Certificado · Arduino Day 2023</strong><button type="button" aria-label="Fechar visualização">Fechar ✕</button></div><img alt="Certificado de participação no Arduino Day" src="'+link.querySelector("img").src+'"><p>Pressione Esc ou clique fora da imagem para fechar.</p>';
+ document.body.appendChild(dialog);
+ link.addEventListener("click",function(e){e.preventDefault();if(dialog.showModal)dialog.showModal()});
+ dialog.querySelector("button").addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+})();
+</script>
+
 </body></html>
