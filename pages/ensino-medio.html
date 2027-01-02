@@ -55,9 +55,8 @@
 .tools-gojo img{display:block;width:130px;height:74px;object-fit:cover;object-position:center}
 .tools-motto{margin:8px 0 0!important;text-align:center!important;font-size:.68rem!important;line-height:1.6;color:var(--muted)}
 .tools-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:18px 14px 15px;border:1px solid rgba(67,141,255,.22);border-radius:9px;background:linear-gradient(135deg,rgba(22,140,244,.105),rgba(21,84,223,.055) 52%,rgba(22,140,244,.09));}
-.tools-feature{animation:tools-border-pulse 3.2s ease-in-out infinite;border-color:rgba(55,151,255,.72)}
-@keyframes tools-border-pulse{0%,100%{border-color:rgba(55,151,255,.30);box-shadow:0 0 0 rgba(30,125,255,0),inset 0 0 0 rgba(30,125,255,0)}50%{border-color:rgba(65,174,255,.95);box-shadow:0 0 15px rgba(30,125,255,.20),inset 0 0 12px rgba(30,125,255,.045)}}
-@media(prefers-reduced-motion:reduce){.tools-feature{animation:none;border-color:rgba(65,174,255,.7)}}
+.tools-feature{border:1px solid rgba(55,151,255,.55);animation:tools-border-pulse 1.8s ease-in-out infinite}
+@keyframes tools-border-pulse{0%,100%{border-color:#1769d2;box-shadow:0 0 4px rgba(30,125,255,.35),0 0 0 1px rgba(30,125,255,.10),inset 0 0 5px rgba(30,125,255,.06)}50%{border-color:#42baff;box-shadow:0 0 8px rgba(30,125,255,.75),0 0 20px rgba(30,125,255,.38),0 0 0 1px rgba(66,186,255,.28),inset 0 0 13px rgba(30,125,255,.13)}}
 .tools-feature::before,.tools-feature::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(67,141,255,.10);border-radius:50%}
 .tools-feature::before{width:190px;height:190px;top:-145px;left:-70px}
 .tools-feature::after{width:150px;height:150px;right:-105px;bottom:-115px}
