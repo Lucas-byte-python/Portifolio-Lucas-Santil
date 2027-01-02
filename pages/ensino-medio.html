@@ -19,6 +19,10 @@
 .school-section>p{max-width:800px;color:var(--muted);font-size:.88rem}
 .school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .year-programming-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:14px;grid-column:1/-1}
+.poo-examples-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-column:1/-1;min-width:0}
+.poo-examples-grid .poo-example{min-width:0}
+.year-programming-layout .poo-lab-intro{margin-top:16px}
+@media(max-width:720px){.year-programming-layout,.poo-examples-grid{grid-template-columns:1fr}}
 .year-programming-layout>.school-topic{min-width:0}
 @media(max-width:720px){.year-programming-layout{grid-template-columns:1fr}}
 .school-topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
@@ -266,21 +270,33 @@
 <div class="year-project-gallery arduino-gallery">
 <figure><img src="https://blog.arduino.cc/wp-content/uploads/2023/02/Arduino_DAY2020_Logotype-1024x475.png" alt="Identidade visual do Arduino Day" loading="lazy"><figcaption>Arduino Day · encontro de tecnologia e criatividade</figcaption></figure>
 <figure><img src="https://makerworkslab.in/projects/projectimages/line_follower_robot.webp" alt="Exemplo ilustrativo de carrinho robótico seguidor de linha" loading="lazy"><figcaption>Carrinho seguidor de linha · imagem ilustrativa</figcaption></figure>
-<figure class="arduino-certificate"><a href="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" class="arduino-certificate-zoom" aria-label="Ampliar certificado do Arduino Day"><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" alt="Certificado de participação no Arduino Day" loading="lazy"></a><figcaption>Meu certificado de participação · Arduino Day</figcaption></figure>
-</div>
-<p class="year-project-note">Além da competição, o evento permitiu conhecer outros projetos apresentados por alunos, trocar experiências e observar como ideias de programação e eletrônica podem se transformar em protótipos funcionais.</p>
-</article>
-
-<div class="year-programming-layout">
+<figure class="arduino-certificate"><a href="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" class="arduino-certificate-zoom" aria-label="Ampliar certificado do Arduino Day"><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/cert-ard.png" alt="Certificado de participação no Arduino Day" loading="lazy"></a><figcaption>Meu certifi<div class="year-programming-layout">
 <article class="school-topic">
 <div class="school-subtitle">Programação em Python</div>
 <h3>Programação Orientada a Objetos</h3>
 <p>Estudo do paradigma de Programação Orientada a Objetos (POO), utilizando classes para organizar dados e comportamentos. Os exercícios abordaram atributos, métodos e a criação de objetos, além de conceitos como encapsulamento, abstração, herança, polimorfismo, composição e reutilização de código.</p>
 <figure class="school-illustration"><img src="https://www.alura.com.br/assets/api/share/curso-python-entendendo-orientacao-objetos.png" alt="Ilustração de programação orientada a objetos em Python" loading="lazy"><figcaption>Python · classes, objetos e organização de código</figcaption></figure>
-
-<div class="poo-lab">
   <div class="poo-lab-intro"><span class="school-subtitle">Laboratório interativo</span><p>Explore os exemplos abaixo: você pode copiar o código ou editá-lo e executá-lo diretamente nesta página. O resultado aparece logo abaixo de cada exemplo.</p></div>
-  <section class="poo-example">
+
+
+
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Projeto prático · Back-end e banco de dados</div>
+<h3>Python e lógica de programação</h3>
+<p>Desenvolvimento de um projeto prático integrando Python a um banco de dados MySQL. A atividade trabalhou a comunicação entre a aplicação e a base de dados, utilizando comandos SQL para criar estruturas, inserir registros e consultar informações.</p>
+<ul><li>Conexão entre Python e MySQL.</li><li>Criação e organização de tabelas.</li><li>Inserção e consulta de dados com comandos SQL.</li><li>Integração entre a lógica da aplicação e o banco de dados.</li></ul>
+<div class="python-repositories">
+<div><span class="school-subtitle">Confira o projeto</span><h4>Código-fonte no GitHub</h4><p>Acesse o repositório com os arquivos e códigos desenvolvidos na prática de integração entre Python e MySQL.</p></div>
+<div class="python-repo-links">
+<a href="https://github.com/Lucas-byte-python/Python-MySQL" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub <span>↗</span></a>
+</div>
+</div>
+</article>
+
+<div class="poo-examples-grid">
+<section class="poo-example">
     <div class="poo-example-heading"><div><span class="poo-example-number">EXEMPLO 01</span><h4>Classe Pessoa</h4><p>Criação de uma classe com atributos e um método para apresentar os dados de um objeto.</p></div><span class="poo-language">PYTHON</span></div>
     <textarea class="poo-code-editor" spellcheck="false" aria-label="Código Python da classe Pessoa">class Pessoa:
     def __init__(self, nome, idade):
@@ -298,7 +314,7 @@ pessoa1.apresentar()</textarea>
     <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button></div>
     <pre class="poo-output" aria-live="polite">O resultado da execução aparecerá aqui.</pre>
   </section>
-  <section class="poo-example">
+<section class="poo-example">
     <div class="poo-example-heading"><div><span class="poo-example-number">EXEMPLO 02</span><h4>Classe Carro</h4><p>Instanciação de um objeto e acesso aos seus atributos.</p></div><span class="poo-language">PYTHON</span></div>
     <textarea class="poo-code-editor" spellcheck="false" aria-label="Código Python da classe Carro">class Carro:
     def __init__(self, cor, marca, ano, velocidade):
@@ -316,17 +332,12 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
     <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button></div>
     <pre class="poo-output" aria-live="polite">O resultado da execução aparecerá aqui.</pre>
   </section>
-  <p class="poo-runtime-note">A primeira execução carrega o interpretador Python no navegador e pode levar alguns segundos. Os exemplos são executados localmente na sessão do navegador; nenhum servidor próprio é necessário.</p>
 </div>
-</article>
+<p class="poo-runtime-note">A primeira execução carrega o interpretador Python no navegador e pode levar alguns segundos. Os exemplos são executados localmente na sessão do navegador; nenhum servidor próprio é necessário.</p>
+</div>
 
 <article class="school-topic">
-<div class="school-subtitle">Projeto prático · Back-end e banco de dados</div>
-<h3>Python e lógica de programação</h3>
-<p>Desenvolvimento de um projeto prático integrando Python a um banco de dados MySQL. A atividade trabalhou a comunicação entre a aplicação e a base de dados, utilizando comandos SQL para criar estruturas, inserir registros e consultar informações.</p>
-<ul><li>Conexão entre Python e MySQL.</li><li>Criação e organização de tabelas.</li><li>Inserção e consulta de dados com comandos SQL.</li><li>Integração entre a lógica da aplicação e o banco de dados.</li></ul>
-<div class="python-repositories">
-<div><span class="school-subtitle">Confira o projeto</span><h4>Código-fonte no GitHub</h4><p>Acesse o repositório com os arquivos e códigos desenvolvidos na prática de integração entre Python e MySQL.</p></div>
+ desenvolvidos na prática de integração entre Python e MySQL.</p></div>
 <div class="python-repo-links">
 <a href="https://github.com/Lucas-byte-python/Python-MySQL" target="_blank" rel="noopener noreferrer">Ver repositório no GitHub <span>↗</span></a>
 </div>
