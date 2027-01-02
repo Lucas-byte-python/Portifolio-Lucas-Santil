@@ -166,6 +166,22 @@
 .poo-runtime-note{margin:0!important;color:var(--muted);font-size:.66rem!important;line-height:1.55}
 @media(max-width:460px){.poo-example{padding:11px}.poo-code-editor{font-size:.68rem;min-height:200px}.poo-example-heading{gap:7px}}
 
+
+.design-tools-logos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.design-tool-link{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border:1px solid var(--line);border-radius:9px;background:#20242c;color:var(--text);text-decoration:none;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.design-tool-link:hover{transform:translateY(-3px);border-color:var(--cyan);background:#252b34}
+.design-tool-link strong{font-size:.8rem}.design-tool-link small{font-size:.64rem;color:var(--muted)}
+.design-tool-icon{height:62px;display:flex;align-items:center;justify-content:center}
+.figma-brand{width:42px;display:grid;grid-template-columns:21px 21px;grid-template-rows:21px 21px 21px;align-content:center}
+.figma-brand i{display:block;width:21px;height:21px}
+.figma-brand i:nth-child(1){background:#f24e1e;border-radius:11px 0 0 11px}
+.figma-brand i:nth-child(2){background:#ff7262;border-radius:0 11px 11px 0}
+.figma-brand i:nth-child(3){background:#a259ff;border-radius:11px 0 0 11px}
+.figma-brand i:nth-child(4){background:#1abcfe;border-radius:0 11px 11px 0}
+.figma-brand i:nth-child(5){background:#0acf83;border-radius:11px 0 11px 11px}
+.canva-brand{width:70px;height:58px;border-radius:50%;background:linear-gradient(135deg,#00c4cc,#7d2ae8 55%,#00c4cc);color:white;font-family:Georgia,serif;font-size:1.2rem;font-style:italic;letter-spacing:-.08em;box-shadow:0 4px 16px rgba(0,196,204,.16)}
+@media(max-width:420px){.design-tools-logos{gap:8px}.design-tool-link{padding:11px 7px}}
+
 </style>
 </head>
 <body>
@@ -381,12 +397,12 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 <div class="school-subtitle">Design digital</div>
 <h3>Figma e Canva</h3>
 <p>Estudo de ferramentas de criação visual para planejar interfaces, organizar elementos de páginas e produzir materiais gráficos. O Figma foi utilizado para explorar protótipos e organização de layouts, enquanto o Canva ampliou o contato com a criação de peças visuais.</p>
-<div class="year-project-gallery">
-<a class="design-project-link" href="https://www.figma.com/design/ftpbPDouadUE9ySBdZuAlB/Proj.-01--Figma-2023-Design-?node-id=0-1&amp;t=0NatjuWKSGyNbZ6I-1" target="_blank" rel="noopener noreferrer" aria-label="Visualizar projeto de prototipagem no Figma">
-<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/figma-png.svg" alt="Símbolo do Figma" loading="lazy"><figcaption>Figma · visualizar projeto</figcaption></figure>
+<div class="design-tools-logos">
+<a class="design-tool-link" href="https://www.figma.com/design/ftpbPDouadUE9ySBdZuAlB/Proj.-01--Figma-2023-Design-?node-id=0-1&amp;t=0NatjuWKSGyNbZ6I-1" target="_blank" rel="noopener noreferrer" aria-label="Visualizar projeto de prototipagem no Figma">
+<span class="design-tool-icon figma-brand" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><strong>Figma</strong><small>Visualizar projeto ↗</small>
 </a>
-<a class="design-project-link" href="https://canva.link/y1p0tmf444phxf5" target="_blank" rel="noopener noreferrer" aria-label="Visualizar projeto de design no Canva">
-<figure><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Exemplo de design gráfico" loading="lazy"><figcaption>Canva · visualizar projeto</figcaption></figure>
+<a class="design-tool-link" href="https://canva.link/y1p0tmf444phxf5" target="_blank" rel="noopener noreferrer" aria-label="Visualizar projeto de design no Canva">
+<span class="design-tool-icon canva-brand" aria-hidden="true">Canva</span><strong>Canva</strong><small>Visualizar projeto ↗</small>
 </a>
 </div>
 <div class="year-project-links"><a href="projetos-canva.html">Explorar os 34 projetos no Canva ↗</a><a href="projetos-figma.html">Explorar os 5 projetos e protótipos no Figma ↗</a></div>
