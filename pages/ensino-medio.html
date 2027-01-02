@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/legacy-pages.css">
+<title>Ensino Médio em TI | Lucas Santil</title>
+<meta name="description" content="Minha trajetória no ensino médio técnico em Informática: conteúdos, projetos e experiência de estágio.">
+<style>
+.school-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin:20px 0 48px}
+.school-hero .hero-copy{color:var(--muted);max-width:650px}
+.school-hero figure{margin:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:var(--panel)}
+.school-hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.school-hero figcaption{padding:9px 12px;color:var(--muted);font-size:.68rem}
+.school-section{padding:34px 0;border-top:1px solid var(--line)}
+.school-section h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.06em;margin:0 0 8px}
+.school-section>p{max-width:800px;color:var(--muted);font-size:.88rem}
+.school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.school-topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.school-topic h3{margin:0 0 8px;font-size:1rem}
+.school-topic p,.school-topic li{color:var(--muted);font-size:.82rem}
+.school-topic p{margin:0}
+.school-topic ul{margin:9px 0 0;padding-left:19px}
+.school-topic li+li{margin-top:5px}
+.school-illustration{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#111317}
+.school-illustration img{display:block;width:100%;height:clamp(150px,19vw,205px);object-fit:cover;transition:transform .35s ease}
+.school-illustration:hover img{transform:scale(1.025)}
+.school-illustration figcaption{padding:7px 10px;color:var(--muted);font-size:.62rem}
+.school-illustration figcaption a{color:var(--cyan);text-decoration:none}
+.school-illustration figcaption a:hover{text-decoration:underline}
+.school-subtitle{font:.7rem var(--mono);color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+.school-wide{grid-column:1/-1}
+.school-year{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.school-year span{font:.7rem var(--mono);color:var(--cyan)}
+.school-project{padding:17px 0;border-bottom:1px solid var(--line)}
+.school-project h4{font-size:.94rem;margin:0 0 5px}
+.school-project p{font-size:.82rem;color:var(--muted);margin:0}
+.cjovem-photo{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.cjovem-photo img{display:block;width:100%;max-height:330px;object-fit:cover}
+.cjovem-photo figcaption{padding:10px 13px;font-size:.7rem;color:var(--muted)}
+.school-note{border-left:2px solid var(--cyan);padding:4px 0 4px 16px;color:var(--muted);font-size:.84rem;margin-top:18px}
+@media(max-width:720px){.school-hero{grid-template-columns:1fr}.school-grid{grid-template-columns:1fr}.school-wide{grid-column:auto}}
+
+.project-showcase{margin-top:22px;padding:13px;background:#111317;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.showcase-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.showcase-heading .school-subtitle{margin:0;font-size:.62rem}
+.showcase-counter{font:.65rem var(--mono);color:var(--muted);white-space:nowrap}
+.showcase-image-button{position:relative;display:block;width:100%;padding:0;border:1px solid #343840;border-radius:8px;overflow:hidden;background:#090a0c;cursor:zoom-in}
+.showcase-image-button img{display:block;width:100%;height:205px;object-fit:contain;transition:transform .45s ease,opacity .55s ease}
+.showcase-image-button:hover img{transform:scale(1.025)}
+.showcase-zoom-hint{position:absolute;right:9px;bottom:9px;padding:6px 9px;border-radius:6px;background:rgba(8,10,12,.86);border:1px solid #454a53;color:#e8eaee;font-size:.63rem}
+.showcase-zoom-hint span{margin-left:5px}
+.showcase-caption{padding:11px 2px 5px;min-height:65px}
+.showcase-caption strong{font-size:.82rem}
+.showcase-caption p{margin:4px 0 0;color:var(--muted);font-size:.72rem;line-height:1.5}
+.showcase-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}
+.showcase-controls>button{width:38px;height:38px;border:1px solid #414650;border-radius:7px;background:#22262d;color:#f1f2f4;cursor:pointer;font-size:1rem}
+.showcase-controls>button:hover{background:#343a44}
+.showcase-dots{display:flex;align-items:center;justify-content:center;gap:7px}
+.showcase-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#555b65;cursor:pointer}
+.showcase-dots button[aria-current=true]{width:19px;border-radius:5px;background:var(--cyan)}
+.showcase-autoplay{font-size:.61rem!important;color:var(--muted);text-align:center;margin:9px 0 0!important}
+.project-image-dialog{width:min(94vw,1100px);max-width:none;max-height:92vh;padding:14px;border:1px solid #4a505a;border-radius:14px;background:#111317;color:#f1f2f4}
+.project-image-dialog::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(5px)}
+.project-image-dialog img{display:block;max-width:100%;max-height:calc(92vh - 90px);width:auto;height:auto;margin:0 auto;object-fit:contain}
+.project-image-dialog .dialog-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.project-image-dialog .dialog-top strong{font-size:.85rem}
+.project-image-dialog button{border:1px solid #454b55;background:#242830;color:#fff;border-radius:7px;padding:7px 11px;cursor:pointer}
+.project-image-dialog p{margin:9px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+@media(max-width:720px){.showcase-image-button img{height:190px}}
+
+.showcase-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.showcase-links a,.showcase-live-pending{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #414650;border-radius:7px;background:#20242a;color:#e8eaee;text-decoration:none;font-size:.68rem;transition:background .2s ease,border-color .2s ease}
+.showcase-links a:hover{background:#2b333b;border-color:var(--cyan)}
+.showcase-links a span{color:var(--cyan)}
+.showcase-live-pending{color:var(--muted);border-style:dashed;background:transparent}
+</style>
+</head>
+<body>
+<header><nav class="wrap subnav">
+<a class="brand" href="../index.html" aria-label="Voltar ao portfólio">LS<span>.</span></a>
+<div class="subnav-links"><a href="ensino-medio.html">Ensino Médio (TI)</a><a href="certificados.html">Certificados Obtidos</a><a href="projetos.html">Projetos Realizados</a></div>
+</nav></header>
+<main class="wrap archive-main">
+<div class="archive-intro">
+<div class="mono">FORMAÇÃO • 2022—2024</div>
+<h1>Ensino Médio<br><span>com formação em TI.</span></h1>
+<p>Uma visão resumida do que estudei e desenvolvi ao longo dos três anos do ensino médio, reunindo fundamentos de informática, programação, projetos web, robótica, banco de dados e minha experiência de estágio.</p>
+</div>
+
+<section class="school-section">
+<div class="school-year"><h2>1º ano — Fundamentos e primeiros projetos</h2><span>2022</span></div>
+<p>O primeiro ano foi dedicado à base da informática e aos primeiros contatos com desenvolvimento de software. Os conteúdos foram organizados entre uso do computador, criação de páginas web, lógica de programação e compreensão dos componentes de um sistema.</p>
+<div class="school-grid">
+<article class="school-topic"><div class="school-subtitle">Informática básica</div><h3>Uso do computador e Pacote Office</h3><p>Aprendizado dos recursos essenciais do computador, comandos e atalhos de teclado, organização de arquivos e utilização de ferramentas do Pacote Office para atividades do dia a dia.</p>
+<figure class="school-illustration">
+<img src="https://c.pxhere.com/photos/36/54/computer_desk_workspace_home_office_pc_work_desktop-714529.jpg!d" alt="Computador de mesa em uma estação de trabalho organizada" loading="lazy">
+<figcaption>Estação de trabalho e informática · <a href="https://pxhere.com/en/photo/714529" target="_blank" rel="noopener noreferrer">PxHere · licença CC0</a></figcaption>
+</figure>
+<div class="project-showcase" aria-label="Apresentação das páginas do Projeto 01">
+  <div class="showcase-heading"><span class="school-subtitle">Projeto 01 • Galeria</span><span class="showcase-counter" id="projectOneCounter">01 / 06</span></div>
+  <button class="showcase-image-button" type="button" id="projectOneZoom" aria-label="Ampliar imagem da página Home do Projeto 01">
+    <img id="projectOneImage" src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj1-home.png" alt="Captura da página inicial do Projeto 01" loading="lazy">
+    <span class="showcase-zoom-hint">Clique para ampliar <span>↗</span></span>
+  </button>
+  <div class="showcase-caption"><strong id="projectOneTitle">Home</strong><p id="projectOneDescription">Página inicial do projeto, com navegação e apresentação do conteúdo.</p></div>
+  <div class="showcase-controls">
+    <button type="button" id="projectOnePrev" aria-label="Ver página anterior">←</button>
+    <div class="showcase-dots" id="projectOneDots" aria-label="Selecionar página"></div>
+    <button type="button" id="projectOneNext" aria-label="Ver próxima página">→</button>
+  </div>
+  <p class="showcase-autoplay">Avanço automático a cada 3 segundos. Use as setas ou os indicadores para escolher uma página.</p>
+  <div class="showcase-links">
+    <a href="https://github.com/Lucas-byte-python/My-Portifolio-2024/tree/main/Projeto%2001" target="_blank" rel="noopener noreferrer">Ver código no GitHub <span>↗</span></a>
+    <a href="../projects/fitlife/index.html" target="_blank" rel="noopener noreferrer">Ver demonstração do site <span>↗</span></a>
+  </div>
+</div>
+</article>
+<article class="school-topic"><div class="school-subtitle">Desenvolvimento front-end</div><h3>HTML, CSS e Projeto 01</h3><p>Estudo da estrutura de páginas com HTML e da apresentação visual com CSS. No Projeto 01, desenvolvi um site composto por páginas com objetivos diferentes:</p>
+<div class="school-project"><h4>Home</h4><p>Página inicial com menu de navegação, imagem de destaque, mensagem em movimento, atalhos para cadastro e calendário, tabela semanal e conteúdo visual inspirador.</p></div>
+<div class="school-project"><h4>Cadastro</h4><p>Formulário para criar uma conta, com campos de nome, e-mail e senha, além de acesso à área de login para quem já possuía cadastro.</p></div>
+<div class="school-project"><h4>Login</h4><p>Tela de acesso com campos de e-mail e senha, opção para manter a sessão ativa e link para voltar ao formulário de cadastro.</p></div>
+<div class="school-project"><h4>Calendário</h4><p>Interface com menu, imagens ilustrativas, textos dinâmicos e efeitos de gradiente feitos com JavaScript.</p></div>
+<div class="school-project"><h4>Planos</h4><p>Tabela comparativa de planos, destacando benefícios incluídos e não incluídos, com botão para selecionar uma opção.</p></div>
+<div class="school-project"><h4>Sobre nós</h4><p>Página institucional com título, imagens, textos e recursos de vídeo para apresentar informações de forma visual e organizada.</p></div>
+</article>
+<article class="school-topic"><div class="school-subtitle">Desenvolvimento back-end</div><h3>Python e lógica de programação</h3><p>Introdução ao Python e ao pensamento algorítmico: decomposição de problemas, sequência de instruções, estruturas de controle e construção de soluções passo a passo.</p>
+<figure class="school-illustration">
+<img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/python.webp" alt="Imagem de programação em Python utilizada no portfólio anterior" loading="lazy">
+<figcaption>Imagem reutilizada do portfólio anterior · Python</figcaption>
+</figure>
+</article>
+<article class="school-topic"><div class="school-subtitle">Ambientes de desenvolvimento</div><h3>Ferramentas utilizadas</h3><p>Prática de programação em notebooks e ambientes interativos com Jupyter, por meio do Anaconda, e Google Colab, que permite escrever e executar Python no navegador.</p>
+<figure class="school-illustration">
+<img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/foto-git.png" alt="Ferramenta de desenvolvimento apresentada no portfólio anterior" loading="lazy">
+<figcaption>Ferramentas e recursos de desenvolvimento · imagem do portfólio anterior</figcaption>
+</figure>
+</article>
+<article class="school-topic school-wide"><div class="school-subtitle">Fundamentos de tecnologia</div><h3>Manipulando hardware e software</h3><p>Estudo da diferença entre hardware — as partes físicas do computador, como processador, memória, placa-mãe, armazenamento e periféricos — e software, que corresponde aos sistemas, aplicativos e instruções que executam tarefas no equipamento. Também foram exploradas as relações entre os componentes e os programas utilizados.</p>
+<figure class="school-illustration">
+<img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/arduino.png" alt="Placa Arduino utilizada em atividades de eletrônica e hardware" loading="lazy">
+<figcaption>Eletrônica e hardware · imagem reutilizada do portfólio anterior</figcaption>
+</figure>
+</article>
+</div>
+</section>
+
+<section class="school-section">
+<div class="school-year"><h2>2º ano — Programação, robótica e aplicações</h2><span>2023</span></div>
+<p>No segundo ano, os estudos avançaram para conceitos de programação, desenvolvimento web com JavaScript, orientação a objetos, banco de dados e experimentos com eletrônica e robótica.</p>
+<div class="school-grid">
+<article class="school-topic"><div class="school-subtitle">Empreendedorismo</div><h3>Gestão de Startup I, II e III</h3><p>Introdução à organização e gestão de startups, com foco em agilidade, atenção às necessidades dos clientes, inovação contínua, planejamento e adaptação a mudanças.</p></article>
+<article class="school-topic"><div class="school-subtitle">Robótica e eletrônica</div><h3>Arduino e componentes</h3><p>Conhecimentos introdutórios de robótica e prototipagem eletrônica, utilizando a apostila Arduino Básico e estudando como os componentes se conectam para formar circuitos.</p><ul><li>Arduino: placa programável para projetos interativos.</li><li>Protoboard: montagem e teste de circuitos sem solda.</li><li>LEDs: componentes que emitem luz.</li><li>Jumpers: fios para realizar conexões.</li><li>Resistores: componentes que limitam a corrente.</li><li>Sensores: dispositivos que detectam mudanças no ambiente.</li></ul></article>
+<article class="school-topic"><div class="school-subtitle">Evento de tecnologia</div><h3>Arduino Day 2023 — IFCE</h3><p>Participação em uma experiência de tecnologia com palestras, demonstrações de projetos e competição de robô seguidor de linha, além do contato com trabalhos desenvolvidos por estudantes.</p></article>
+<article class="school-topic"><div class="school-subtitle">Programação</div><h3>Programação Orientada a Objetos</h3><p>Estudo de classes e objetos, atributos e métodos, encapsulamento, abstração, herança, polimorfismo, métodos especiais, composição, módulos e pacotes em Python.</p></article>
+<article class="school-topic"><div class="school-subtitle">Projetos práticos</div><h3>Aplicações com Python e SQL</h3><p>Criação de uma classe Carro com atributos como cor, marca, ano e velocidade, trabalhando instanciação e acesso aos dados do objeto. Também pratiquei conexão do Python com bancos SQL, criação de tabelas, consultas (SELECT) e inserção de registros (INSERT), com exemplos de conexão ao MySQL e exercícios com SQLite.</p></article>
+<article class="school-topic"><div class="school-subtitle">Fundamentos de sistemas</div><h3>Sistemas operacionais</h3><p>Conhecimento sobre a função dos sistemas operacionais na gestão do hardware e dos programas, com exemplos de Microsoft Windows, Linux e macOS.</p></article>
+<article class="school-topic"><div class="school-subtitle">Programação web</div><h3>JavaScript e Projeto 02</h3><p>Estudo de JavaScript para adicionar interatividade às páginas. O Projeto 02 reuniu exercícios e páginas educativas:</p>
+<div class="school-project"><h4>Home</h4><p>Site com menu de navegação, imagens de destaque e área de inscrição por e-mail.</p></div>
+<div class="school-project"><h4>Pitágoras</h4><p>Página interativa para inserir os lados de um triângulo retângulo e calcular a hipotenusa com JavaScript.</p></div>
+<div class="school-project"><h4>Área</h4><p>Ferramentas para calcular áreas de figuras, inserindo medidas e visualizando os resultados.</p></div>
+<div class="school-project"><h4>Temperatura</h4><p>Conversor entre Celsius, Fahrenheit e Kelvin, com resultado calculado pela página.</p></div>
+<div class="school-project"><h4>Conversor de medidas</h4><p>Conversão entre unidades como comprimento, peso, volume e temperatura.</p></div>
+<div class="school-project"><h4>Conversor de velocidade</h4><p>Conversão entre unidades de velocidade, como km/h, m/s e mph.</p></div>
+</article>
+</div>
+</section>
+
+<section class="school-section">
+<div class="school-year"><h2>3º ano — Experiência de estágio em TI</h2><span>Agosto—Dezembro de 2024</span></div>
+<p>Durante o terceiro ano, tive uma experiência de estágio vinculada ao C-Jovem, na EEMTI Albaniza Rocha Sarasate, atuando no apoio às atividades de Tecnologia da Informação.</p>
+<div class="school-grid">
+<article class="school-topic"><div class="school-subtitle">Experiência prática</div><h3>Estagiário de TI — C-Jovem</h3><p>Atuação no ambiente escolar, auxiliando estudantes no uso de computadores e ferramentas digitais, orientando atividades práticas de informática, esclarecendo dúvidas e apoiando a organização das atividades de tecnologia.</p></article>
+<article class="school-topic"><div class="school-subtitle">Período</div><h3>05 meses de experiência</h3><p>Agosto a dezembro de 2024. A experiência permitiu aplicar conhecimentos técnicos em um contexto real, desenvolver comunicação, organização e apoio aos usuários.</p></article>
+</div>
+<figure class="cjovem-photo">
+<img src="https://www.opovo.com.br/_midias/jpg/2022/12/21/laboratorio_de_inovacao_c_jovem_12-20609756.jpg" alt="Laboratório de inovação tecnológica do programa C-Jovem, em Fortaleza" loading="lazy">
+<figcaption>Imagem ilustrativa de um laboratório do C-Jovem em Fortaleza. Foto: O POVO. <a href="https://www.opovo.com.br/noticias/ceara/2022/12/21/governo-inaugura-primeiro-laboratorio-de-inovacao-tecnologica-do-projeto-c-jovem-en-fortaleza.html" target="_blank" rel="noopener noreferrer">Ver matéria original ↗</a></figcaption>
+</figure>
+<p class="school-note">O C-Jovem é uma iniciativa de formação em Tecnologia da Informação e Comunicação no Ceará, com atividades voltadas ao desenvolvimento de competências técnicas e preparação de jovens para oportunidades na área de tecnologia. A descrição acima registra a experiência de estágio informada no meu percurso escolar.</p>
+</section>
+<div class="related-nav">
+<a class="related-card" href="certificados.html"><span class="related-icon">✧</span><span><b>Certificados Obtidos</b><small>Consulte os certificados e formações complementares.</small></span><strong>↗</strong></a>
+<a class="related-card" href="projetos.html"><span class="related-icon">▦</span><span><b>Projetos Realizados</b><small>Explore projetos e aplicações desenvolvidos.</small></span><strong>↗</strong></a>
+<a class="related-card" href="../index.html"><span class="related-icon">⌂</span><span><b>Voltar ao portfólio</b><small>Retorne à página principal.</small></span><strong>↗</strong></a>
+</div>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+
+<script>
+(function(){
+ const slides=[
+  {title:"Home",file:"proj1-home.png",alt:"Página inicial do Projeto 01",description:"Página inicial com menu de navegação, destaque visual e acesso às demais áreas do site."},
+  {title:"Cadastro",file:"proj1-pag1.png",alt:"Tela de cadastro do Projeto 01",description:"Formulário de criação de conta com campos de nome, e-mail e senha."},
+  {title:"Login",file:"https://raw.githubusercontent.com/Lucas-byte-python/Portifolio-Lucas-Santil/main/img/proj1-login.webp",alt:"Tela de login do Projeto 01",description:"Tela de acesso com e-mail, senha, opção para manter-se logado e link para cadastro."},
+  {title:"Calendário",file:"proj1-pag2.png",alt:"Página de calendário do Projeto 01",description:"Página com calendário, elementos visuais e conteúdo organizado."},
+  {title:"Planos",file:"proj1-pag3.png",alt:"Página de planos do Projeto 01",description:"Comparação de planos e apresentação de opções para o usuário."},
+  {title:"Sobre nós",file:"proj1-pag4.png",alt:"Página Sobre nós do Projeto 01",description:"Página institucional para apresentar o projeto e suas informações."}
+ ];
+ const base="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/";
+ const $=id=>document.getElementById(id);
+ const img=$("projectOneImage"),title=$("projectOneTitle"),desc=$("projectOneDescription"),count=$("projectOneCounter"),dots=$("projectOneDots"),zoom=$("projectOneZoom"),prev=$("projectOnePrev"),next=$("projectOneNext");
+ if(!img||!title||!desc||!count||!dots||!zoom||!prev||!next)return;
+ let current=0,timer=null;
+ slides.forEach(s=>{const preload=new Image();preload.src=s.file.startsWith("http")?s.file:base+s.file});
+ const dialog=document.createElement("dialog");dialog.className="project-image-dialog";dialog.innerHTML='<div class="dialog-top"><strong id="projectOneDialogTitle"></strong><button type="button" id="projectOneDialogClose">Fechar ✕</button></div><img id="projectOneDialogImage" alt=""><p>Use as setas do teclado ← → para navegar pelas imagens. Pressione Esc ou clique em Fechar para sair.</p>';document.body.appendChild(dialog);
+ function updateImage(element,s){
+  element.style.opacity="0";
+  element.onload=()=>{element.style.opacity="1"};
+  element.onerror=()=>{element.style.opacity="1"};
+  element.src=s.file.startsWith("http")?s.file:base+s.file;element.alt=s.alt;
+  if(element.complete)requestAnimationFrame(()=>element.style.opacity="1");
+ }
+ function show(index){
+  current=(index+slides.length)%slides.length;
+  const s=slides[current];
+  updateImage(img,s);
+  title.textContent=s.title;desc.textContent=s.description;
+  count.textContent=String(current+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
+  zoom.setAttribute("aria-label","Ampliar imagem da página "+s.title);
+  Array.from(dots.children).forEach((b,i)=>b.setAttribute("aria-current",i===current?"true":"false"));
+  if(dialog.open){$("projectOneDialogTitle").textContent=s.title;updateImage($("projectOneDialogImage"),s)}
+ }
+ slides.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Mostrar página "+s.title);b.addEventListener("click",()=>{show(i);restart()});dots.appendChild(b)});
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function start(){stop();if(!dialog.open)timer=setInterval(()=>show(current+1),3000)}
+ function restart(){stop();start()}
+ function move(step){show(current+step);restart()}
+ prev.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(-1)});
+ next.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();move(1)});
+ const showcase=img.closest(".project-showcase");
+ 
+ zoom.addEventListener("click",()=>{const s=slides[current];$("projectOneDialogTitle").textContent=s.title;updateImage($("projectOneDialogImage"),s);if(dialog.showModal)dialog.showModal();stop()});
+ $("projectOneDialogClose").addEventListener("click",()=>{dialog.close();start()});
+ dialog.addEventListener("click",e=>{if(e.target===dialog){dialog.close();start()}});
+ dialog.addEventListener("close",start);
+ document.addEventListener("keydown",e=>{
+  if(!dialog.open)return;
+  if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+ });
+ show(0);start();
+})();
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+/* Arquivo de páginas complementares do portfólio */
+.archive-main{padding-top:132px;padding-bottom:80px;min-height:85vh}
+.subnav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.subnav-links{display:flex;gap:18px;color:var(--muted);font-size:.78rem;flex-wrap:wrap}
+.subnav-links a:hover{color:var(--text)}
+.archive-intro{padding:24px 0 42px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.archive-intro h1{font-size:clamp(2.5rem,6vw,4.8rem);margin:12px 0 16px}
+.archive-intro p{color:var(--muted);max-width:720px;margin:0}
+.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.archive-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;min-width:0;display:flex;flex-direction:column}
+.archive-card h2,.archive-card h3{font-size:1.05rem;margin:10px 0}
+.archive-card p{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.archive-card .tags{margin-top:auto}
+.archive-kicker{font: .7rem var(--mono);color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+.archive-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.archive-actions a{font-size:.8rem;color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.archive-section{margin:38px 0}
+.archive-section h2{font-size:1.5rem;letter-spacing:-.05em;margin:0 0 18px}
+.cert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cert-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cert-item img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e7e8eb;padding:8px}
+.cert-item div{padding:14px}
+.cert-item h3{font-size:.88rem;margin:0 0 4px}
+.cert-item p{font-size:.75rem;color:var(--muted);margin:0}
+.topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.topic{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.topic h3{margin:0 0 6px;font-size:.95rem}
+.topic p{margin:0;color:var(--muted);font-size:.82rem}
+.year-block{margin:34px 0 48px}
+.year-heading{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.year-heading h2{font-size:1.8rem;margin:0;letter-spacing:-.06em}
+.year-heading span{font:.72rem var(--mono);color:var(--cyan)}
+@media(max-width:800px){.archive-grid,.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.subnav-links{gap:10px;font-size:.7rem}}
+@media(max-width:560px){.subnav{height:auto;min-height:76px;flex-wrap:wrap;padding:14px 0}.subnav-links{order:3;width:100%;padding-bottom:12px}.subnav .nav-cta{display:none}.archive-main{padding-top:122px}.archive-grid,.cert-grid,.topic-list{grid-template-columns:1fr}}
+
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.project-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.project-thumb{display:block;width:100%;height:180px;object-fit:cover;background:#24262b}.project-art{height:180px;background:linear-gradient(135deg,#282b31,#111317);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#d6d9de}.project-art span{font: .75rem var(--mono);color:#9ea4ae}.project-art b{font-size:1.25rem;letter-spacing:-.04em}.project-body{padding:20px;display:flex;flex-direction:column;flex:1}.project-body h2{font-size:1.05rem;margin:8px 0}.project-body p{font-size:.83rem;color:var(--muted);margin:0 0 18px}.project-body .tags{margin-top:auto}.project-body .archive-actions{margin-top:18px}@media(max-width:850px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.project-grid{grid-template-columns:1fr}.project-thumb,.project-art{height:200px}}
+/* Navegação relacionada e ações dos projetos */
+.related-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:54px 0 24px}
+.related-card{display:flex;align-items:center;gap:13px;padding:18px;background:linear-gradient(145deg,#202228,#17191e);border:1px solid #383b43;border-radius:13px;color:var(--text);text-decoration:none;transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.related-card:hover{transform:translateY(-3px);border-color:#858b96;background:linear-gradient(145deg,#282b32,#1a1c22)}
+.related-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:#30333b;color:#d7dbe2;font-size:1.15rem}
+.related-card span:nth-child(2){display:flex;flex-direction:column;gap:4px;min-width:0}
+.related-card b{font-size:.88rem}.related-card small{font-size:.72rem;color:var(--muted);line-height:1.45}.related-card strong{margin-left:auto;color:#aeb4be;font-size:1.1rem}
+.archive-section .section-eyebrow{font:.7rem var(--mono);color:var(--cyan);letter-spacing:.08em;margin-bottom:8px}
+.archive-section .section-lead{color:var(--muted);font-size:.86rem;max-width:700px;margin:-8px 0 22px}
+.archive-section>h2{margin-bottom:18px}
+.archive-actions{display:flex;gap:9px;flex-wrap:wrap}
+.project-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 13px;border-radius:8px;text-decoration:none;font-size:.75rem;font-weight:700;transition:all .2s ease}
+.project-action span{font-size:.95rem}
+.project-action.primary{background:#d9dce1;color:#15171b;border:1px solid #d9dce1}
+.project-action.primary:hover{background:#fff;transform:translateY(-2px)}
+.project-action.secondary{background:#252830;color:#e0e3e8;border:1px solid #41454f}
+.project-action.secondary:hover{border-color:#a0a6b1;background:#30343d}
+.project-preview-image{position:relative;display:block;overflow:hidden;background:#202329}
+.project-preview-image .project-thumb{transition:transform .35s ease}
+.project-preview-image:hover .project-thumb{transform:scale(1.035)}
+.image-overlay{position:absolute;inset:auto 12px 12px auto;background:rgba(13,14,17,.88);border:1px solid #666b75;border-radius:7px;padding:7px 10px;color:#fff;font-size:.7rem}
+.school-projects{margin-top:56px}
+@media(max-width:850px){.related-nav{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.related-nav{grid-template-columns:1fr}.archive-actions{display:grid;grid-template-columns:1fr 1fr}.project-action{padding:10px 8px;font-size:.7rem}}
