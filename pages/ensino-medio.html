@@ -618,36 +618,6 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 })();
 </script>
 
-<script>
-/* =========================
-   DATA
-========================= */
 
-function atualizarData() {
-
-    const agora =
-        new Date();
-
-    document.getElementById(
-        "dataAtual"
-    ).textContent =
-
-        agora.toLocaleDateString(
-            "pt-BR",
-            {
-                weekday: "long",
-                day: "2-digit",
-                month: "long",
-                year: "numeric"
-            }
-        );
-}
-
-
-/* =========================
-   INICIALIZAÇÃO
-========================= */
-
-atualizarData();
-</script>
+<script src="../assets/js/header-date.js?v=20270102-3"></script>
 </body></html>
