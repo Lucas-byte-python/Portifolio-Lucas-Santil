@@ -1,47 +1,22 @@
+// Expande e recolhe os cartões de perguntas frequentes.
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = [
+    { button: "read_button", card: ".card" },
+    { button: "read_button-2", card: ".card-2" },
+    { button: "read_button-3", card: ".card-3" }
+  ];
 
-// Select button
-var button = document.getElementById('read_button');
-// Click Event
-button.addEventListener('click', function() {
-    // Select card
-    var card = document.querySelector('.card');
-    // Add/Remove Class Active
-    card.classList.toggle('active');
-    if (card.classList.contains('active')) {
-        // Change button text if has class active
-        return button.textContent = '-';
-    } 
-    // Change button text if hasn't class active
-    button.textContent = '+';
-});
-// Select button
-var button = document.getElementById('read_button-2');
-// Click Event
-button.addEventListener('click', function() {
-    // Select card
-    var card = document.querySelector('.card-2');
-    // Add/Remove Class Active
-    card.classList.toggle('active');
-    if (card.classList.contains('active')) {
-        // Change button text if has class active
-        return button.textContent = '-';
-    }
-    // Change button text if hasn't class active
-    button.textContent = '+';
-});
+  cards.forEach(({ button: buttonId, card: cardSelector }) => {
+    const button = document.getElementById(buttonId);
+    const card = document.querySelector(cardSelector);
 
-// Select button
-var button = document.getElementById('read_button-3');
-// Click Event
-button.addEventListener('click', function() {
-    // Select card
-    var card = document.querySelector('.card-3');
-    // Add/Remove Class Active
-    card.classList.toggle('active');
-    if (card.classList.contains('active')) {
-        // Change button text if has class active
-        return button.textContent = '-';
-    }
-    // Change button text if hasn't class active
-    button.textContent = '+';
+    // Algumas páginas não possuem todos os cartões; ignora os que não existem.
+    if (!button || !card) return;
+
+    button.addEventListener("click", () => {
+      const expanded = card.classList.toggle("active");
+      button.setAttribute("aria-expanded", String(expanded));
+      button.textContent = expanded ? "−" : "+";
+    });
+  });
 });
