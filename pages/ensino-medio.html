@@ -54,6 +54,13 @@
 .tools-gojo{display:flex;align-items:center;justify-content:center;margin:20px auto 0;width:130px;height:74px;overflow:hidden;border:1px solid rgba(76,205,230,.25);border-radius:9px;background:#07133a;box-shadow:0 0 18px rgba(20,125,255,.12)}
 .tools-gojo img{display:block;width:130px;height:74px;object-fit:cover;object-position:center}
 .tools-motto{margin:8px 0 0!important;text-align:center!important;font-size:.68rem!important;line-height:1.6;color:var(--muted)}
+.tools-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:18px 14px 15px;border:1px solid rgba(67,141,255,.22);border-radius:9px;background:linear-gradient(135deg,rgba(22,140,244,.105),rgba(21,84,223,.055) 52%,rgba(22,140,244,.09));}
+.tools-feature::before,.tools-feature::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(67,141,255,.10);border-radius:50%}
+.tools-feature::before{width:190px;height:190px;top:-145px;left:-70px}
+.tools-feature::after{width:150px;height:150px;right:-105px;bottom:-115px}
+.tools-gojo{margin:0;display:flex;align-items:center;justify-content:center;padding:5px;border:1px solid rgba(67,141,255,.38);border-radius:10px;background:rgba(7,24,67,.45);box-shadow:0 0 22px rgba(31,111,235,.12)}
+.tools-gojo img{display:block;width:130px;height:74px;object-fit:cover;border-radius:6px}
+.tools-motto{margin:0!important;padding:0 8px;text-align:center!important;font-size:.68rem!important;line-height:1.6;color:var(--muted)}
 .tools-infinity{margin-top:18px}
 .tools-motto{margin-top:8px!important}
 @media(prefers-reduced-motion:reduce){.tools-gojo img{animation:none}}
@@ -168,10 +175,12 @@
 <img src="../img/colab-jupyter.jpg" alt="Ambientes Google Colab e Jupyter" loading="lazy">
 <figcaption>Google Colab e Jupyter · ambientes de desenvolvimento</figcaption>
 </figure>
+<div class="tools-feature">
 <figure class="tools-gojo">
 <img src="../img/gojo-mini.gif" alt="Animação de Satoru Gojo com os Seis Olhos" loading="lazy" width="130" height="74">
 </figure>
 <p class="tools-motto">O aprendizado não tem ponto final — cada ferramenta abre caminho para novas descobertas.</p>
+</div>
 </article>
 <article class="school-topic"><div class="school-subtitle">Fundamentos de tecnologia</div><h3>Manipulando hardware e software</h3><p>Estudo da diferença entre hardware — as partes físicas do computador, como processador, memória, placa-mãe, armazenamento e periféricos — e software, que corresponde aos sistemas, aplicativos e instruções que executam tarefas no equipamento. Também foram exploradas as relações entre os componentes e os programas utilizados.</p>
 <figure class="school-illustration">
