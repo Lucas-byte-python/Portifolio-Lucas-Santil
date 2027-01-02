@@ -55,37 +55,7 @@
 <section class="related-nav"><a class="related-card" href="cursos.html"><span class="related-icon">▤</span><span><b>Cursos e aprendizado</b><small>Conheça as trilhas e instituições registradas.</small></span><strong>↗</strong></a><a class="related-card" href="trajetoria.html"><span class="related-icon">⌁</span><span><b>Trajetória técnica</b><small>Veja os assuntos estudados durante a formação.</small></span><strong>↗</strong></a><a class="related-card" href="projetos.html"><span class="related-icon">▦</span><span><b>Projetos</b><small>Explore projetos pessoais e escolares.</small></span><strong>↗</strong></a></section></main>
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span><a href="../index.html">Voltar ao portfólio ↑</a></footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-<script>
-/* =========================
-   DATA
-========================= */
 
-function atualizarData() {
-
-    const agora =
-        new Date();
-
-    document.getElementById(
-        "dataAtual"
-    ).textContent =
-
-        agora.toLocaleDateString(
-            "pt-BR",
-            {
-                weekday: "long",
-                day: "2-digit",
-                month: "long",
-                year: "numeric"
-            }
-        );
-}
-
-
-/* =========================
-   INICIALIZAÇÃO
-========================= */
-
-atualizarData();
-</script>
+<script src="../assets/js/header-date.js?v=20270102-3"></script>
 </body>
 </html>
