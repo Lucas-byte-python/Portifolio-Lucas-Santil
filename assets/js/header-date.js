@@ -1,26 +1,30 @@
 (function () {
-  const output = document.getElementById('headerDate');
-  if (!output) return;
+  function renderHeaderDate() {
+    const output = document.getElementById('headerDate');
+    if (!output) return;
 
-  const formatter = new Intl.DateTimeFormat('pt-BR', {
-    weekday: 'long',
-    day: '2-digit',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'America/Fortaleza'
-  });
+    try {
+      const now = new Date();
+      const date = new Intl.DateTimeFormat('pt-BR', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'America/Fortaleza'
+      }).format(now);
 
-  function updateDate() {
-    const now = new Date();
-    output.textContent = formatter.format(now);
-    output.dateTime = new Intl.DateTimeFormat('en-CA', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      timeZone: 'America/Fortaleza'
-    }).format(now);
+      output.textContent = date;
+      output.setAttribute('datetime', now.toISOString());
+    } catch (error) {
+      output.textContent = new Date().toLocaleDateString('pt-BR');
+    }
   }
 
-  updateDate();
-  window.setInterval(updateDate, 60 * 1000);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderHeaderDate, { once: true });
+  } else {
+    renderHeaderDate();
+  }
+
+  window.setInterval(renderHeaderDate, 60000);
 })();
