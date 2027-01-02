@@ -27,7 +27,7 @@
     <a href="cursos.html">Cursos</a>
     <a href="certificados.html">Certificados</a>
   </div>
-  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="headerDate">Carregando data…</time></div><a class="nav-cta" href="../index.html#contato">Contato ↗</a>
+  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual">Carregando data…</time></div><a class="nav-cta" href="../index.html#contato">Contato ↗</a>
 </nav></header>
 <main class="wrap archive-main">
 
@@ -56,18 +56,34 @@
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil.</span><a href="../index.html">Voltar ao portfólio ↑</a></footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script>
-/* Data atual — mesma função utilizada no sistema Astroagro */
+/* =========================
+   DATA
+========================= */
+
 function atualizarData() {
-  const agora = new Date();
-  const elemento = document.getElementById("headerDate");
-  if (!elemento) return;
-  elemento.textContent = agora.toLocaleDateString("pt-BR", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
+
+    const agora =
+        new Date();
+
+    document.getElementById(
+        "dataAtual"
+    ).textContent =
+
+        agora.toLocaleDateString(
+            "pt-BR",
+            {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }
+        );
 }
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
 
 atualizarData();
 </script>
