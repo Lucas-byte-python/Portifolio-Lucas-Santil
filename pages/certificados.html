@@ -27,17 +27,18 @@
     <a href="cursos.html">Cursos</a>
     <a href="certificados.html">Certificados</a>
   </div>
-  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual">Carregando data…</time><script>
-(function () {
-    var data = document.getElementById("dataAtual");
-    if (data) {
-        data.textContent = new Date().toLocaleDateString("pt-BR", {
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        });
-    }
+  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual" aria-live="polite"></time><script>
+(function atualizarData() {
+    var elemento = document.getElementById("dataAtual");
+    if (!elemento) return;
+
+    var agora = new Date();
+    elemento.textContent = agora.toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
 })();
 </script></div><a class="nav-cta" href="../index.html#contato">Contato ↗</a>
 </nav></header>
