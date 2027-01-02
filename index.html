@@ -32,7 +32,7 @@
 <header><nav class="wrap">
   <a class="brand" href="#inicio" aria-label="Lucas Santil, início">LS<span>.</span></a>
   <div class="navlinks" id="navLinks"><a href="pages/ensino-medio.html">Ensino Médio (TI)</a><a href="pages/certificados.html">Certificados Obtidos</a><a href="pages/projetos.html">Projetos Realizados</a></div>
-  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="headerDate">Carregando data…</time></div>
+  <div class="header-date" aria-label="Data de hoje"><span class="header-date-label"><span aria-hidden="true">◷</span> HOJE</span><time id="dataAtual">Carregando data…</time></div>
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar tema claro" title="Alternar tema"><span aria-hidden="true">☼</span><span class="theme-label">Claro</span></button>
   <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
 </nav></header>
@@ -160,18 +160,34 @@
 <footer class="wrap"><span>© <span id="year"></span> Lucas Santil. Desenvolvido com propósito e código.</span></footer>
 <script src="load/loading.js" defer></script>
 <script>
-/* Data atual — mesma função utilizada no sistema Astroagro */
+/* =========================
+   DATA
+========================= */
+
 function atualizarData() {
-  const agora = new Date();
-  const elemento = document.getElementById("headerDate");
-  if (!elemento) return;
-  elemento.textContent = agora.toLocaleDateString("pt-BR", {
-    weekday: "long",
-    day: "2-digit",
-    month: "long",
-    year: "numeric"
-  });
+
+    const agora =
+        new Date();
+
+    document.getElementById(
+        "dataAtual"
+    ).textContent =
+
+        agora.toLocaleDateString(
+            "pt-BR",
+            {
+                weekday: "long",
+                day: "2-digit",
+                month: "long",
+                year: "numeric"
+            }
+        );
 }
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
 
 atualizarData();
 </script>
