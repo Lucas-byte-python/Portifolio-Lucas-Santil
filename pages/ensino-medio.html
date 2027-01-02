@@ -35,6 +35,12 @@
 .school-illustration{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#111317}
 .school-illustration img{display:block;width:100%;height:clamp(150px,19vw,205px);object-fit:cover;transition:transform .35s ease}
 .school-illustration:hover img{transform:scale(1.025)}
+.os-illustration{background:#171a20}
+.os-logos{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px;min-height:190px;align-items:center}
+.os-logo-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:155px;border:1px solid var(--line);border-radius:8px;background:#20242c;padding:14px}
+.os-logo-item img{width:100%;max-width:112px;height:105px;object-fit:contain}
+.os-logo-item span{color:#f1f3f5;font-size:.78rem;font-weight:600;letter-spacing:.04em}
+@media(max-width:420px){.os-logos{gap:8px;padding:10px}.os-logo-item{padding:9px}.os-logo-item img{max-width:88px;height:90px}}
 .school-illustration figcaption{padding:7px 10px;color:var(--muted);font-size:.62rem}
 .school-illustration figcaption a{color:var(--cyan);text-decoration:none}
 .school-illustration figcaption a:hover{text-decoration:underline}
@@ -343,7 +349,13 @@ print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
 <div class="school-subtitle">Fundamentos de sistemas</div>
 <h3>Sistemas operacionais</h3>
 <p>Estudo do papel dos sistemas operacionais na comunicação entre o usuário, os programas e o hardware. Foram abordadas funções como gerenciamento de arquivos, memória, processos, dispositivos e recursos do computador, com exemplos de Windows, Linux e macOS.</p>
-<figure class="school-illustration"><img src="https://img.ibxk.com.br/2023/07/06/06114730918574.jpg?ims=704x" alt="Interfaces dos sistemas operacionais Windows, macOS e Linux" loading="lazy"><figcaption>Sistemas operacionais · comparação das interfaces Windows, macOS e Linux</figcaption></figure>
+<figure class="school-illustration os-illustration">
+  <div class="os-logos">
+    <div class="os-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Windows_logo_-_2021.svg" alt="Logotipo do Windows" loading="lazy"><span>Windows</span></div>
+    <div class="os-logo-item"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Tux.svg" alt="Tux, mascote do Linux" loading="lazy"><span>Linux</span></div>
+  </div>
+  <figcaption>Exemplos de sistemas operacionais · Windows e Linux</figcaption>
+</figure>
 </article>
 
 <article class="school-topic">
