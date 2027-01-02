@@ -98,7 +98,7 @@
   
   .hero-section .button::after{
     content: '';
-    background: url("/imagens/arrow-curve.svg");
+    background: url("/Projeto 02/image/arrow-curve.svg");
     position: absolute;
     top: 5rem;
     right: -4rem;
@@ -113,7 +113,7 @@
   
   .decoration::after{
     content: '';
-    background: url("/imagens/three-dashes.svg");
+    background: url("/Projeto 02/image/three-dashes.svg");
     position: absolute;
     top: -0.75rem;
     height: 36px;
