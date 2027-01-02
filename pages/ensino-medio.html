@@ -19,10 +19,10 @@
 .school-section>p{max-width:800px;color:var(--muted);font-size:.88rem}
 .school-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .year-programming-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:14px;grid-column:1/-1}
-.poo-examples-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-column:1/-1;min-width:0}
-.poo-examples-grid .poo-example{min-width:0}
+.year-programming-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+.year-programming-layout>.school-topic,.year-programming-layout>.poo-example{min-width:0}
 .year-programming-layout .poo-lab-intro{margin-top:16px}
-@media(max-width:720px){.year-programming-layout,.poo-examples-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.year-programming-layout{grid-template-columns:1fr}}
 .year-programming-layout>.school-topic{min-width:0}
 @media(max-width:720px){.year-programming-layout{grid-template-columns:1fr}}
 .school-topic{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
@@ -292,7 +292,6 @@
 </div>
 </article>
 
-<div class="poo-examples-grid">
 <section class="poo-example">
     <div class="poo-example-heading"><div><span class="poo-example-number">EXEMPLO 01</span><h4>Classe Pessoa</h4><p>Criação de uma classe com atributos e um método para apresentar os dados de um objeto.</p></div><span class="poo-language">PYTHON</span></div>
     <textarea class="poo-code-editor" spellcheck="false" aria-label="Código Python da classe Pessoa">class Pessoa:
@@ -311,6 +310,7 @@ pessoa1.apresentar()</textarea>
     <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button></div>
     <pre class="poo-output" aria-live="polite">O resultado da execução aparecerá aqui.</pre>
   </section>
+
 <section class="poo-example">
     <div class="poo-example-heading"><div><span class="poo-example-number">EXEMPLO 02</span><h4>Classe Carro</h4><p>Instanciação de um objeto e acesso aos seus atributos.</p></div><span class="poo-language">PYTHON</span></div>
     <textarea class="poo-code-editor" spellcheck="false" aria-label="Código Python da classe Carro">class Carro:
@@ -326,11 +326,8 @@ print("A cor do meu carro é:", meu_carro.cor)
 print("A marca do meu carro é:", meu_carro.marca)
 print("O ano do meu carro é:", meu_carro.ano)
 print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
-    <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button></div>
-    <pre class="poo-output" aria-live="polite">O resultado da execução aparecerá aqui.</pre>
-  </section>
-</div>
-<p class="poo-runtime-note">A primeira execução carrega o interpretador Python no navegador e pode levar alguns segundos. Os exemplos são executados localmente na sessão do navegador; nenhum servidor próprio é necessário.</p>
+    <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button>
+<p class="poo-runtime-note" style="grid-column:1/-1">A primeira execução carrega o interpretador Python no navegador e pode levar alguns segundos. Os exemplos são executados localmente na sessão do navegador; nenhum servidor próprio é necessário.</p>
 </div>
 
 <div class="school-subtitle">Fundamentos de sistemas</div>
