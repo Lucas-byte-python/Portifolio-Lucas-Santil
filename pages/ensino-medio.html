@@ -57,10 +57,10 @@
 .tools-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:18px 14px 15px;border:1px solid rgba(67,141,255,.22);border-radius:9px;background:linear-gradient(135deg,rgba(22,140,244,.105),rgba(21,84,223,.055) 52%,rgba(22,140,244,.09));}
 @property --tools-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 .tools-feature{position:relative;border:1px solid rgba(55,151,255,.28);box-shadow:0 0 12px rgba(30,125,255,.08),inset 0 0 12px rgba(30,125,255,.035)}
-.tools-feature::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;pointer-events:none;z-index:2;background:conic-gradient(from var(--tools-angle),transparent 0deg 245deg,#126de0 275deg,#7fe5ff 292deg,#168cff 310deg,transparent 338deg 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tools-border-travel 3.2s linear infinite}
+.tools-feature::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;pointer-events:none;z-index:2;background:conic-gradient(from var(--tools-angle),transparent 0deg 235deg,#126de0 260deg,#7fe5ff 282deg,#168cff 305deg,transparent 330deg 360deg);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:tools-border-travel 5s linear infinite;will-change:--tools-angle}
 .tools-feature>*{position:relative;z-index:1}
 .tools-feature::after{content:"";position:absolute;width:150px;height:150px;right:-105px;bottom:-115px;border:1px solid rgba(67,141,255,.10);border-radius:50%;pointer-events:none;z-index:0}
-@keyframes tools-border-travel{to{--tools-angle:360deg}}
+@keyframes tools-border-travel{from{--tools-angle:0deg}to{--tools-angle:360deg}}
 @media(prefers-reduced-motion:reduce){.tools-feature::before{animation:none}}
 .tools-gojo{margin:0;display:flex;align-items:center;justify-content:center;padding:5px;border:1px solid rgba(67,141,255,.38);border-radius:10px;background:rgba(7,24,67,.45);box-shadow:0 0 22px rgba(31,111,235,.12)}
 .tools-gojo img{display:block;width:130px;height:74px;object-fit:cover;border-radius:6px}
