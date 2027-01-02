@@ -72,6 +72,19 @@
 .cjovem-photo{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
 .cjovem-photo img{display:block;width:100%;max-height:330px;object-fit:cover}
 .cjovem-photo figcaption{padding:10px 13px;font-size:.7rem;color:var(--muted)}
+
+.year-project-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.year-project-gallery figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:9px;background:#111317}
+.year-project-gallery img{display:block;width:100%;height:150px;object-fit:contain;background:#111317;transition:transform .3s ease}
+.year-project-gallery figure:hover img{transform:scale(1.025)}
+.year-project-gallery figcaption{padding:8px 9px;color:var(--muted);font-size:.64rem;line-height:1.45}
+.year-project-note{margin-top:14px!important;padding:12px 14px;border-left:2px solid var(--cyan);background:rgba(22,140,244,.055);border-radius:0 8px 8px 0}
+.year-project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.year-project-links a{display:inline-flex;padding:8px 11px;border:1px solid var(--line);border-radius:7px;color:var(--text);font-size:.7rem;text-decoration:none}
+.year-project-links a:hover{border-color:var(--cyan);color:var(--cyan)}
+.year-main-project{background:linear-gradient(145deg,rgba(22,140,244,.055),var(--panel) 55%)}
+@media(max-width:720px){.year-project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.year-project-gallery{grid-template-columns:1fr}.year-project-gallery img{height:190px}}
 .school-note{border-left:2px solid var(--cyan);padding:4px 0 4px 16px;color:var(--muted);font-size:.84rem;margin-top:18px}
 @media(max-width:720px){.school-hero{grid-template-columns:1fr}.school-grid{grid-template-columns:1fr}.school-wide{grid-column:auto}}
 
@@ -198,25 +211,118 @@
 
 <section class="school-section">
 <div class="school-year"><h2>2º ano — Programação, Robótica e Aplicações</h2><span>2023</span></div>
-<p>No segundo ano, os estudos avançaram para conceitos de programação, desenvolvimento web com JavaScript, orientação a objetos, banco de dados e experimentos com eletrônica e robótica.</p>
+<p>No segundo ano, aprofundei os conhecimentos em programação, desenvolvimento web, banco de dados, sistemas e robótica. O período também foi marcado por dois projetos principais: um site educativo de Matemática, desenvolvido no primeiro semestre, e um site institucional para uma transportadora, desenvolvido no segundo semestre.</p>
+
 <div class="school-grid">
-<article class="school-topic"><div class="school-subtitle">Empreendedorismo</div><h3>Gestão de Startup I, II e III</h3><p>Introdução à organização e gestão de startups, com foco em agilidade, atenção às necessidades dos clientes, inovação contínua, planejamento e adaptação a mudanças.</p></article>
-<article class="school-topic"><div class="school-subtitle">Robótica e eletrônica</div><h3>Arduino e componentes</h3><p>Conhecimentos introdutórios de robótica e prototipagem eletrônica, utilizando a apostila Arduino Básico e estudando como os componentes se conectam para formar circuitos.</p><ul><li>Arduino: placa programável para projetos interativos.</li><li>Protoboard: montagem e teste de circuitos sem solda.</li><li>LEDs: componentes que emitem luz.</li><li>Jumpers: fios para realizar conexões.</li><li>Resistores: componentes que limitam a corrente.</li><li>Sensores: dispositivos que detectam mudanças no ambiente.</li></ul></article>
-<article class="school-topic"><div class="school-subtitle">Evento de tecnologia</div><h3>Arduino Day 2023 — IFCE</h3><p>Participação em uma experiência de tecnologia com palestras, demonstrações de projetos e competição de robô seguidor de linha, além do contato com trabalhos desenvolvidos por estudantes.</p></article>
-<article class="school-topic"><div class="school-subtitle">Programação</div><h3>Programação Orientada a Objetos</h3><p>Estudo de classes e objetos, atributos e métodos, encapsulamento, abstração, herança, polimorfismo, métodos especiais, composição, módulos e pacotes em Python.</p></article>
-<article class="school-topic"><div class="school-subtitle">Projetos práticos</div><h3>Aplicações com Python e SQL</h3><p>Criação de uma classe Carro com atributos como cor, marca, ano e velocidade, trabalhando instanciação e acesso aos dados do objeto. Também pratiquei conexão do Python com bancos SQL, criação de tabelas, consultas (SELECT) e inserção de registros (INSERT), com exemplos de conexão ao MySQL e exercícios com SQLite.</p></article>
-<article class="school-topic"><div class="school-subtitle">Fundamentos de sistemas</div><h3>Sistemas operacionais</h3><p>Conhecimento sobre a função dos sistemas operacionais na gestão do hardware e dos programas, com exemplos de Microsoft Windows, Linux e macOS.</p></article>
-<article class="school-topic"><div class="school-subtitle">Programação web</div><h3>JavaScript e Projeto 02</h3><p>Estudo de JavaScript para adicionar interatividade às páginas. O Projeto 02 reuniu exercícios e páginas educativas:</p>
-<div class="school-project"><h4>Home</h4><p>Site com menu de navegação, imagens de destaque e área de inscrição por e-mail.</p></div>
-<div class="school-project"><h4>Pitágoras</h4><p>Página interativa para inserir os lados de um triângulo retângulo e calcular a hipotenusa com JavaScript.</p></div>
-<div class="school-project"><h4>Área</h4><p>Ferramentas para calcular áreas de figuras, inserindo medidas e visualizando os resultados.</p></div>
-<div class="school-project"><h4>Temperatura</h4><p>Conversor entre Celsius, Fahrenheit e Kelvin, com resultado calculado pela página.</p></div>
-<div class="school-project"><h4>Conversor de medidas</h4><p>Conversão entre unidades como comprimento, peso, volume e temperatura.</p></div>
-<div class="school-project"><h4>Conversor de velocidade</h4><p>Conversão entre unidades de velocidade, como km/h, m/s e mph.</p></div>
+<article class="school-topic">
+<div class="school-subtitle">Empreendedorismo e gestão</div>
+<h3>Gestão de Startup I, II e III</h3>
+<p>Estudo dos fundamentos de gestão de startups e do funcionamento de negócios em fase de desenvolvimento. Foram trabalhados planejamento, organização de recursos, identificação das necessidades dos clientes e adaptação de ideias para criar soluções com valor.</p>
+<ul><li>Agilidade e adaptação a mudanças.</li><li>Foco no cliente e análise de necessidades.</li><li>Inovação, planejamento e melhoria contínua.</li></ul>
+<figure class="school-illustration"><img src="https://hinova.com.br/wp-content/uploads/2018/11/gestaofinanceirastartups-1-1024x876-1024x585.jpeg" alt="Ilustração de gestão e planejamento de startup" loading="lazy"><figcaption>Gestão de startups · planejamento e inovação</figcaption></figure>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Robótica e eletrônica</div>
+<h3>Arduino e componentes eletrônicos</h3>
+<p>Introdução à prototipagem eletrônica com Arduino e aos componentes utilizados na montagem de circuitos. Os estudos envolveram a função de cada peça e a forma como elas trabalham em conjunto em projetos interativos.</p>
+<ul><li>Placa Arduino e protoboard.</li><li>LEDs, resistores e jumpers.</li><li>Sensores e conexões eletrônicas.</li></ul>
+<figure class="school-illustration"><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/arduino.png" alt="Placa Arduino utilizada nos estudos de robótica" loading="lazy"><figcaption>Arduino · plataforma de prototipagem eletrônica</figcaption></figure>
+</article>
+
+<article class="school-topic school-wide">
+<div class="school-subtitle">Evento de tecnologia · março</div>
+<h3>Arduino Day 2023 — IFCE</h3>
+<p>Participação no Arduino Day realizado no IFCE, uma experiência de contato com a comunidade de tecnologia, palestras, demonstrações e projetos desenvolvidos por estudantes. O evento apresentou diferentes aplicações de eletrônica e programação, incluindo a competição de carrinho seguidor de linha e outros trabalhos expostos pelos participantes.</p>
+<div class="year-project-gallery">
+<figure><img src="https://blog.arduino.cc/wp-content/uploads/2023/02/Arduino_DAY2020_Logotype-1024x475.png" alt="Identidade visual do Arduino Day" loading="lazy"><figcaption>Arduino Day · encontro de tecnologia e criatividade</figcaption></figure>
+<figure><img src="https://makerworkslab.in/projects/projectimages/line_follower_robot.webp" alt="Exemplo ilustrativo de carrinho robótico seguidor de linha" loading="lazy"><figcaption>Carrinho seguidor de linha · imagem ilustrativa</figcaption></figure>
+</div>
+<p class="year-project-note">Além da competição, o evento permitiu conhecer outros projetos apresentados por alunos, trocar experiências e observar como ideias de programação e eletrônica podem se transformar em protótipos funcionais.</p>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Programação em Python</div>
+<h3>Programação Orientada a Objetos</h3>
+<p>Estudo do paradigma de Programação Orientada a Objetos (POO), utilizando classes para organizar dados e comportamentos. Os exercícios abordaram atributos, métodos e a criação de objetos, além de conceitos como encapsulamento, abstração, herança, polimorfismo, composição e reutilização de código.</p>
+<figure class="school-illustration"><img src="https://www.alura.com.br/assets/api/share/curso-python-entendendo-orientacao-objetos.png" alt="Ilustração de programação orientada a objetos em Python" loading="lazy"><figcaption>Python · classes, objetos e organização de código</figcaption></figure>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Banco de dados</div>
+<h3>Python conectado ao SQL</h3>
+<p>Prática de integração entre Python e bancos de dados relacionais. Os exercícios envolveram conexão com MySQL, execução de comandos SQL e operações básicas para armazenar e consultar informações.</p>
+<ul><li>Criação de tabelas e definição de campos.</li><li>Consultas com SELECT.</li><li>Inserção de registros com INSERT.</li><li>Primeiros exercícios com SQLite e MySQL.</li></ul>
+<figure class="school-illustration"><img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=1100&q=80" alt="Ilustração de banco de dados e armazenamento de informações" loading="lazy"><figcaption>Banco de dados · integração entre Python e SQL</figcaption></figure>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Fundamentos de sistemas</div>
+<h3>Sistemas operacionais</h3>
+<p>Estudo do papel dos sistemas operacionais na comunicação entre o usuário, os programas e o hardware. Foram abordadas funções como gerenciamento de arquivos, memória, processos, dispositivos e recursos do computador, com exemplos de Windows, Linux e macOS.</p>
+<figure class="school-illustration"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=80" alt="Componentes eletrônicos de um sistema computacional" loading="lazy"><figcaption>Sistemas operacionais · gerenciamento dos recursos do computador</figcaption></figure>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Desenvolvimento web</div>
+<h3>JavaScript e interatividade</h3>
+<p>Introdução ao JavaScript como linguagem utilizada para adicionar comportamento às páginas web. Os estudos envolveram ações disparadas por usuários, manipulação de elementos, formulários, cálculos e atualização dinâmica de informações no navegador.</p>
+<figure class="school-illustration"><img src="https://bairesdev.mo.cloudinary.net/blog/2023/08/What-Is-JavaScript-Used-For.jpg" alt="Ilustração de código JavaScript" loading="lazy"><figcaption>JavaScript · lógica e interatividade na web</figcaption></figure>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Criação e publicação de sites</div>
+<h3>WordPress e gerenciamento de conteúdo</h3>
+<p>Contato com o WordPress como plataforma de gerenciamento de conteúdo (CMS), explorando sua utilização para estruturar páginas, organizar informações e administrar conteúdos de um site.</p>
+<figure class="school-illustration"><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/Wordpress-Logo.png" alt="Logotipo do WordPress" loading="lazy"><figcaption>WordPress · gerenciamento de conteúdo</figcaption></figure>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Design digital</div>
+<h3>Figma e Canva</h3>
+<p>Estudo de ferramentas de criação visual para planejar interfaces, organizar elementos de páginas e produzir materiais gráficos. O Figma foi utilizado para explorar protótipos e organização de layouts, enquanto o Canva ampliou o contato com a criação de peças visuais.</p>
+<div class="year-project-gallery">
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/figma-png.svg" alt="Símbolo do Figma" loading="lazy"><figcaption>Figma · prototipagem e interfaces</figcaption></figure>
+<figure><img src="https://images.unsplash.com/photo- Canva" alt="Exemplo de design gráfico" loading="lazy"><figcaption>Design gráfico · composição visual</figcaption></figure>
+</div>
+</article>
+
+<article class="school-topic">
+<div class="school-subtitle">Infraestrutura e conectividade</div>
+<h3>Redes de computadores</h3>
+<p>Fundamentos de redes e comunicação entre dispositivos, conhecendo conceitos de LAN, MAN e WAN. Também foram estudados elementos físicos de uma rede, como cabos Ethernet, conectores RJ-45 e ferramentas utilizadas na montagem e organização das conexões.</p>
+<figure class="school-illustration"><img src="https://inputec.com.br/wp-content/uploads/2019/12/Inputec-Tipos-De-Redes-Internet-Computadores-Tecnologia-Da-Informa%C3%A7%C3%A3o-960x675.jpg" alt="Representação de redes de computadores" loading="lazy"><figcaption>Redes de computadores · comunicação e infraestrutura</figcaption></figure>
+</article>
+
+<article class="school-topic school-wide year-main-project">
+<div class="school-subtitle">Projeto principal · primeiro semestre · janeiro a junho</div>
+<h3>Projeto de Matemática — site educativo e interativo</h3>
+<p>Desenvolvimento de um site educativo voltado à Matemática, reunindo conteúdos e ferramentas interativas construídas com HTML, CSS e JavaScript. A proposta foi transformar temas estudados em páginas nas quais o visitante pudesse consultar explicações, inserir valores e testar cálculos diretamente no navegador.</p>
+<div class="year-project-gallery">
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj2-home.png" alt="Página inicial do projeto de Matemática" loading="lazy"><figcaption>Home · apresentação e navegação do projeto</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj2-pag1.png" alt="Página de Pitágoras do projeto de Matemática" loading="lazy"><figcaption>Pitágoras · cálculo da hipotenusa</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj2-pag2.png" alt="Página de cálculo de áreas" loading="lazy"><figcaption>Área · cálculos de figuras geométricas</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj2-pag3.png" alt="Página de conversão de temperatura" loading="lazy"><figcaption>Temperatura · conversão entre escalas</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj2-pag4.png" alt="Página de conversão de medidas" loading="lazy"><figcaption>Medidas · conversão de unidades</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj2-pag5.png" alt="Página de conversão de velocidade" loading="lazy"><figcaption>Velocidade · conversão de unidades</figcaption></figure>
+</div>
+<div class="year-project-links"><a href="https://github.com/Lucas-byte-python/My-Portifolio-2024/tree/main/Projeto%2002" target="_blank" rel="noopener noreferrer">Ver estrutura do Projeto 02 no GitHub ↗</a></div>
+</article>
+
+<article class="school-topic school-wide year-main-project">
+<div class="school-subtitle">Projeto principal · segundo semestre · agosto a dezembro</div>
+<h3>Projeto de Transportadora — site institucional</h3>
+<p>Criação de um site institucional para uma transportadora, com foco na apresentação da empresa, dos serviços e das informações relevantes para seus visitantes. O projeto trabalhou a organização de páginas, navegação entre seções, apresentação visual e construção de telas de acesso.</p>
+<div class="year-project-gallery">
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj3-home.png" alt="Página inicial do site da transportadora" loading="lazy"><figcaption>Home · apresentação da empresa</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj3-pag1.png" alt="Página de serviços e armazenagem da transportadora" loading="lazy"><figcaption>Serviços e armazenagem · estrutura e informações</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj3-pag2.png" alt="Página institucional sobre a transportadora" loading="lazy"><figcaption>Sobre · história e apresentação institucional</figcaption></figure>
+<figure><img src="https://raw.githubusercontent.com/Lucas-byte-python/My-Portifolio-2024/main/img/proj3-pag3.png" alt="Tela de login e cadastro do site da transportadora" loading="lazy"><figcaption>Login e cadastro · interface de acesso</figcaption></figure>
+</div>
+<div class="year-project-links"><a href="https://github.com/Lucas-byte-python/My-Portifolio-2024/tree/main/Projeto%2003" target="_blank" rel="noopener noreferrer">Ver estrutura do Projeto 03 no GitHub ↗</a></div>
 </article>
 </div>
 </section>
-
 <section class="school-section">
 <div class="school-year"><h2>3º ano — Experiência de estágio em TI</h2><span>Agosto—Dezembro de 2024</span></div>
 <p>Durante o terceiro ano, tive uma experiência de estágio vinculada ao C-Jovem, na EEMTI Albaniza Rocha Sarasate, atuando no apoio às atividades de Tecnologia da Informação.</p>
