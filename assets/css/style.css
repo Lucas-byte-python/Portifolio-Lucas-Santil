@@ -261,3 +261,12 @@ body[data-theme="light"] .social-tile:hover,body[data-theme="light"] .social-til
 body[data-theme="light"] .social-dock-toggle{background:linear-gradient(145deg,#c8b184,#98702f);border-color:#98702f;color:#fff}
 body[data-theme="light"] .theme-toggle{background:#e7e8ea;border-color:rgba(154,112,46,.38);color:#765522}
 @media(max-width:760px){body[data-theme="light"] .navlinks{background:rgba(213,215,218,.98)}}
+
+
+/* Data atual na barra superior */
+.header-date{display:flex;flex-direction:column;justify-content:center;gap:2px;flex:0 0 auto;padding:7px 13px;border:1px solid var(--line);border-radius:9px;background:rgba(190,198,210,.07);line-height:1.25;white-space:nowrap}
+.header-date-label{display:flex;align-items:center;gap:6px;color:var(--cyan);font:500 .58rem var(--mono);letter-spacing:.12em}
+.header-date-label span{font-size:.9rem}
+.header-date time{color:var(--text);font-size:.72rem;font-weight:700;text-transform:capitalize}
+@media(max-width:760px){.header-date{padding:6px 9px;margin-left:auto}.header-date time{font-size:.64rem}.header-date-label{font-size:.52rem}}
+@media(max-width:420px){.header-date{max-width:155px;overflow:hidden}.header-date time{white-space:normal;line-height:1.2}.header-date-label{gap:4px}}
