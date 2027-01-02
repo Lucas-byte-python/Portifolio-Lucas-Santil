@@ -123,6 +123,30 @@
 .showcase-links a:hover{background:#2b333b;border-color:var(--cyan)}
 .showcase-links a span{color:var(--cyan)}
 .showcase-live-pending{color:var(--muted);border-style:dashed;background:transparent}
+
+/* Laboratório interativo de POO */
+.poo-lab{margin-top:20px;display:grid;gap:14px}
+.poo-lab-intro{padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(22,140,244,.045)}
+.poo-lab-intro .school-subtitle{margin:0 0 7px}
+.poo-lab-intro p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.65}
+.poo-example{min-width:0;padding:15px;border:1px solid var(--line);border-radius:10px;background:#101318}
+.poo-example-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.poo-example-number,.poo-language{font:.58rem var(--mono);letter-spacing:.1em;color:var(--cyan)}
+.poo-example-heading h4{margin:5px 0;font-size:.95rem;color:var(--text)}
+.poo-example-heading p{margin:0;color:var(--muted);font-size:.72rem;line-height:1.5}
+.poo-language{padding:5px 7px;border:1px solid var(--line);border-radius:5px;white-space:nowrap}
+.poo-code-editor{display:block;width:100%;min-height:220px;resize:vertical;padding:14px;border:1px solid #343b46;border-radius:8px;background:#090c11;color:#dbe7f5;font: .76rem/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;outline:none}
+.poo-code-editor:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(22,140,244,.12)}
+.poo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.poo-actions button{padding:9px 12px;border:1px solid #3d4652;border-radius:7px;background:#202832;color:#edf4fc;font-size:.7rem;cursor:pointer;transition:background .2s,border-color .2s}
+.poo-actions .poo-run{background:rgba(22,140,244,.14);border-color:rgba(22,140,244,.5);color:#bce7ff}
+.poo-actions button:hover{border-color:var(--cyan);background:#293746}
+.poo-actions button:disabled{opacity:.6;cursor:wait}
+.poo-output{min-height:48px;margin:10px 0 0;padding:12px;border:1px solid #29323c;border-radius:7px;background:#080b0f;color:#9be4b1;font:.72rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.poo-output.is-error{color:#ffaaa5}
+.poo-runtime-note{margin:0!important;color:var(--muted);font-size:.66rem!important;line-height:1.55}
+@media(max-width:460px){.poo-example{padding:11px}.poo-code-editor{font-size:.68rem;min-height:200px}.poo-example-heading{gap:7px}}
+
 </style>
 </head>
 <body>
@@ -249,6 +273,47 @@
 <h3>Programação Orientada a Objetos</h3>
 <p>Estudo do paradigma de Programação Orientada a Objetos (POO), utilizando classes para organizar dados e comportamentos. Os exercícios abordaram atributos, métodos e a criação de objetos, além de conceitos como encapsulamento, abstração, herança, polimorfismo, composição e reutilização de código.</p>
 <figure class="school-illustration"><img src="https://www.alura.com.br/assets/api/share/curso-python-entendendo-orientacao-objetos.png" alt="Ilustração de programação orientada a objetos em Python" loading="lazy"><figcaption>Python · classes, objetos e organização de código</figcaption></figure>
+
+<div class="poo-lab">
+  <div class="poo-lab-intro"><span class="school-subtitle">Laboratório interativo</span><p>Explore os exemplos abaixo: você pode copiar o código ou editá-lo e executá-lo diretamente nesta página. O resultado aparece logo abaixo de cada exemplo.</p></div>
+  <section class="poo-example">
+    <div class="poo-example-heading"><div><span class="poo-example-number">EXEMPLO 01</span><h4>Classe Pessoa</h4><p>Criação de uma classe com atributos e um método para apresentar os dados de um objeto.</p></div><span class="poo-language">PYTHON</span></div>
+    <textarea class="poo-code-editor" spellcheck="false" aria-label="Código Python da classe Pessoa">class Pessoa:
+    def __init__(self, nome, idade):
+        self.nome = nome
+        self.idade = idade
+
+    def apresentar(self):
+        print(f"Olá, meu nome é {self.nome} e eu tenho {self.idade} anos.")
+
+# Criando um objeto da classe Pessoa
+pessoa1 = Pessoa("João", 30)
+
+# Chamando o método apresentar()
+pessoa1.apresentar()</textarea>
+    <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button></div>
+    <pre class="poo-output" aria-live="polite">O resultado da execução aparecerá aqui.</pre>
+  </section>
+  <section class="poo-example">
+    <div class="poo-example-heading"><div><span class="poo-example-number">EXEMPLO 02</span><h4>Classe Carro</h4><p>Instanciação de um objeto e acesso aos seus atributos.</p></div><span class="poo-language">PYTHON</span></div>
+    <textarea class="poo-code-editor" spellcheck="false" aria-label="Código Python da classe Carro">class Carro:
+    def __init__(self, cor, marca, ano, velocidade):
+        self.cor = cor
+        self.marca = marca
+        self.ano = ano
+        self.velocidade = velocidade
+
+meu_carro = Carro("Roxo", "Onix", 2020, 180)
+
+print("A cor do meu carro é:", meu_carro.cor)
+print("A marca do meu carro é:", meu_carro.marca)
+print("O ano do meu carro é:", meu_carro.ano)
+print("A velocidade máxima do meu carro é:", meu_carro.velocidade)</textarea>
+    <div class="poo-actions"><button type="button" class="poo-copy">Copiar código</button><button type="button" class="poo-run">▶ Testar código</button></div>
+    <pre class="poo-output" aria-live="polite">O resultado da execução aparecerá aqui.</pre>
+  </section>
+  <p class="poo-runtime-note">A primeira execução carrega o interpretador Python no navegador e pode levar alguns segundos. Os exemplos são executados localmente na sessão do navegador; nenhum servidor próprio é necessário.</p>
+</div>
 </article>
 
 <article class="school-topic">
@@ -416,6 +481,57 @@
  link.addEventListener("click",function(e){e.preventDefault();if(dialog.showModal)dialog.showModal()});
  dialog.querySelector("button").addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+})();
+</script>
+
+
+<script type="module">
+(function(){
+ const examples=[...document.querySelectorAll(".poo-example")];
+ if(!examples.length)return;
+ let runtimePromise=null;
+ async function getRuntime(){
+  if(!runtimePromise){
+   runtimePromise=import("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.mjs")
+    .then(({loadPyodide})=>loadPyodide());
+  }
+  return runtimePromise;
+ }
+ examples.forEach(example=>{
+  const editor=example.querySelector(".poo-code-editor");
+  const copy=example.querySelector(".poo-copy");
+  const run=example.querySelector(".poo-run");
+  const output=example.querySelector(".poo-output");
+  copy.addEventListener("click",async()=>{
+   try{
+    await navigator.clipboard.writeText(editor.value);
+    copy.textContent="Copiado ✓";
+   }catch(error){
+    editor.focus();editor.select();
+    try{document.execCommand("copy");copy.textContent="Copiado ✓"}
+    catch(e){copy.textContent="Selecione e copie"}
+   }
+   setTimeout(()=>copy.textContent="Copiar código",1800);
+  });
+  run.addEventListener("click",async()=>{
+   run.disabled=true;run.textContent="Carregando Python...";
+   output.classList.remove("is-error");
+   output.textContent="Preparando o interpretador Python no navegador...";
+   try{
+    const pyodide=await getRuntime();
+    let result="";
+    pyodide.setStdout({batched:value=>{result+=(result?"\n":"")+value}});
+    pyodide.setStderr({batched:value=>{result+=(result?"\n":"")+value}});
+    await pyodide.runPythonAsync(editor.value);
+    output.textContent=result.trim()||"Código executado sem saída no terminal.";
+   }catch(error){
+    output.classList.add("is-error");
+    output.textContent=String(error).replace(/^PythonError:\s*/,"");
+   }finally{
+    run.disabled=false;run.textContent="▶ Testar código";
+   }
+  });
+ });
 })();
 </script>
 
